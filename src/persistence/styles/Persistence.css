@@ -1,0 +1,173 @@
+.sf-persistence-screen {
+    position: fixed;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    min-height: 100dvh;
+
+    padding: 24px;
+    overflow: auto;
+    box-sizing: border-box;
+
+    background: #020617;
+    color: #f8fafc;
+}
+
+.sf-persistence-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 18px;
+
+    width: 100%;
+    max-width: 440px;
+
+    padding: 40px 28px;
+    box-sizing: border-box;
+
+    background: #0f172a;
+
+    border: 1px solid #334155;
+    border-radius: 18px;
+
+    text-align: center;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.sf-persistence-card h1 {
+    margin: 0;
+
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.sf-persistence-card p {
+    margin: 0;
+
+    color: #94a3b8;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.sf-persistence-logo {
+    display: grid;
+    place-items: center;
+
+    width: 72px;
+    height: 72px;
+
+    color: #a5b4fc;
+    background: #312e81;
+
+    border-radius: 18px;
+}
+
+.sf-persistence-spinner {
+    margin: 8px 0;
+
+    color: #818cf8;
+
+    animation:
+        sf-persistence-spin 900ms linear infinite;
+}
+
+.sf-persistence-caption {
+    color: #94a3b8;
+
+    font-size: 12px;
+}
+
+.sf-persistence-error-icon {
+    display: grid;
+    place-items: center;
+
+    width: 72px;
+    height: 72px;
+
+    color: #f87171;
+    background: #451a1a;
+
+    border-radius: 18px;
+}
+
+.sf-persistence-error {
+    width: 100%;
+
+    padding: 14px;
+    box-sizing: border-box;
+
+    color: #fca5a5;
+    background: #2c1820;
+
+    border: 1px solid #7f1d1d;
+    border-radius: 8px;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.sf-persistence-retry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+    padding: 12px 20px;
+
+    color: #ffffff;
+    background: #4f46e5;
+
+    border: 1px solid #6366f1;
+    border-radius: 8px;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.sf-persistence-retry:hover {
+    background: #4338ca;
+}
+
+.sf-persistence-retry:focus-visible {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 3px;
+}
+
+@keyframes sf-persistence-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .sf-persistence-screen {
+        padding: 16px;
+    }
+
+    .sf-persistence-card {
+        padding: 28px 20px;
+    }
+
+    .sf-persistence-card h1 {
+        font-size: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sf-persistence-spinner {
+        animation: none;
+    }
+}

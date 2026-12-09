@@ -1,0 +1,246 @@
+.sf-preview-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.sf-preview-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.sf-preview-header h1 {
+    margin: 6px 0;
+}
+
+.sf-preview-header p {
+    margin: 0;
+    color: #94a3b8;
+}
+
+.sf-preview-toolbar,
+.sf-preview-session-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px;
+    background: #151e2e;
+    border: 1px solid #334155;
+    border-radius: 12px;
+}
+
+.sf-preview-toolbar {
+    align-items: flex-end;
+}
+
+.sf-preview-field {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 180px;
+}
+
+.sf-preview-field span {
+    font-size: 13px;
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+.sf-preview-field select {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    color: #e2e8f0;
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.sf-preview-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #4f46e5;
+    color: #ffffff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sf-preview-button:hover {
+    background: #4338ca;
+}
+
+.sf-preview-secondary {
+    background: #1e293b;
+    border-color: #475569;
+}
+
+.sf-preview-secondary:hover {
+    background: #334155;
+}
+
+.sf-preview-button:focus-visible,
+.sf-preview-field select:focus-visible {
+    outline: 2px solid #818cf8;
+    outline-offset: 3px;
+}
+
+.sf-preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.sf-preview-session-bar {
+    font-size: 14px;
+    color: #cbd5e1;
+}
+
+.sf-preview-status {
+    text-transform: capitalize;
+}
+
+.sf-status-idle {
+    color: #94a3b8;
+}
+
+.sf-status-running {
+    color: #60a5fa;
+}
+
+.sf-status-finished {
+    color: #4ade80;
+}
+
+.sf-status-error {
+    color: #f87171;
+}
+
+.sf-preview-player {
+    position: relative;
+    min-width: 0;
+    width: 100%;
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    isolation: isolate;
+}
+
+.sf-preview-placeholder,
+.sf-preview-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 360px;
+    padding: 32px;
+    text-align: center;
+    background: #0f172a;
+    border: 1px dashed #334155;
+    border-radius: 12px;
+    color: #94a3b8;
+}
+
+.sf-preview-placeholder h2,
+.sf-preview-error h2 {
+    margin: 0;
+    color: #f8fafc;
+}
+
+.sf-preview-placeholder p,
+.sf-preview-error p {
+    margin: 0;
+}
+
+.sf-preview-error {
+    color: #fca5a5;
+}
+
+.sf-preview-error pre {
+    max-width: 100%;
+    padding: 16px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    background: #1e293b;
+    border-radius: 8px;
+    color: #fecaca;
+}
+
+.sf-preview-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 16px;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 10px;
+    color: #fbbf24;
+}
+
+.sf-preview-notice p {
+    margin: 6px 0 0;
+    font-size: 14px;
+}
+
+.sf-preview-danger {
+    flex-direction: column;
+    background: rgba(239, 68, 68, 0.08);
+    border-color: rgba(239, 68, 68, 0.35);
+    color: #fca5a5;
+}
+
+@media (max-width: 700px) {
+
+    .sf-preview-toolbar,
+    .sf-preview-session-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sf-preview-field {
+        min-width: 0;
+    }
+
+    .sf-preview-actions {
+        margin-left: 0;
+    }
+
+    .sf-preview-actions button {
+        flex: 1;
+    }
+
+    .sf-preview-placeholder,
+    .sf-preview-error {
+        min-height: 280px;
+        padding: 20px;
+    }
+}
+
+@media (pointer: coarse) {
+
+    .sf-preview-button,
+    .sf-preview-field select {
+        min-height: 44px;
+    }
+}
+.sf-preview-saved-notice {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.6;
+}

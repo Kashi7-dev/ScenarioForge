@@ -1,0 +1,603 @@
+/* ==========================================
+   SERIALIZATION DIALOG
+========================================== */
+
+.sf-serialization-dialog {
+    box-sizing: border-box;
+    width: min(680px, calc(100vw - 32px));
+    max-height: 90vh;
+    max-height: 90dvh;
+    margin: auto;
+    padding: 0;
+    color: #e2e8f0;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    box-shadow: 0 24px 80px #0008;
+    color-scheme: dark;
+    overflow: hidden;
+}
+
+.sf-serialization-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.sf-serialization-dialog::backdrop {
+    background: rgba(2, 6, 23, 0.76);
+    backdrop-filter: blur(4px);
+}
+
+.sf-dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 24px;
+    border-bottom: 1px solid #334155;
+}
+
+.sf-dialog-header h2 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    color: #f8fafc;
+}
+
+.sf-dialog-header p {
+    margin: 0;
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+.sf-dialog-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 24px;
+    overscroll-behavior: contain;
+}
+
+.sf-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 1px solid #334155;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.sf-button,
+.sf-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    background: #1e293b;
+    color: #e2e8f0;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 150ms ease,
+        border-color 150ms ease;
+}
+
+.sf-button:hover:not(:disabled),
+.sf-icon-button:hover:not(:disabled) {
+    background: #334155;
+    border-color: #64748b;
+}
+
+.sf-button-primary {
+    background: #4f46e5;
+    border-color: #6366f1;
+    color: #fff;
+}
+
+.sf-button-primary:hover:not(:disabled) {
+    background: #4338ca;
+}
+
+.sf-icon-button {
+    width: 38px;
+    min-height: 38px;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.sf-button:disabled,
+.sf-icon-button:disabled,
+.sf-drop-zone:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   SUMMARY CARDS
+========================================== */
+
+.sf-summary-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    background: #0f172a;
+    overflow-wrap: anywhere;
+}
+
+.sf-summary-card h3,
+.sf-summary-card h4 {
+    margin: 0 0 12px;
+    color: #f1f5f9;
+}
+
+.sf-summary-card p {
+    margin: 12px 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #94a3b8;
+}
+
+.sf-game-summary-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sf-game-summary-heading svg {
+    color: #818cf8;
+    flex-shrink: 0;
+}
+
+.sf-game-summary-heading h3 {
+    margin: 0 0 4px;
+}
+
+.sf-game-summary-heading small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.sf-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.sf-three-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sf-metric {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 12px 5px;
+    background: #1e293b;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.sf-metric strong {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.sf-metric span {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.sf-validation-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+/* ==========================================
+   FEEDBACK
+========================================== */
+
+.sf-feedback {
+    padding: 14px;
+    border: 1px solid;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.sf-feedback h4,
+.sf-conflict-card h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-size: 14px;
+}
+
+.sf-feedback ul,
+.sf-issue-details ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+}
+
+.sf-feedback li,
+.sf-issue-details li {
+    margin-bottom: 8px;
+}
+
+.sf-feedback p,
+.sf-issue-details p {
+    margin: 3px 0;
+}
+
+.sf-feedback-error {
+    background: #450a0a44;
+    border-color: #991b1b;
+    color: #fca5a5;
+}
+
+.sf-feedback-warning {
+    background: #42200644;
+    border-color: #92400e;
+    color: #fde68a;
+}
+
+.sf-feedback-success {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #052e1644;
+    border-color: #166534;
+    color: #86efac;
+}
+
+.sf-text-error {
+    color: #f87171;
+}
+
+.sf-text-warning {
+    color: #fbbf24;
+}
+
+.sf-text-success {
+    color: #4ade80;
+}
+
+.sf-muted {
+    color: #94a3b8;
+}
+
+/* ==========================================
+   FORM OPTIONS
+========================================== */
+
+.sf-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.sf-fieldset legend {
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sf-radio-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.sf-radio-option:has(input:checked) {
+    border-color: #818cf8;
+    background: #312e8133;
+}
+
+.sf-radio-option input {
+    margin-top: 3px;
+    accent-color: #818cf8;
+    flex-shrink: 0;
+}
+
+.sf-radio-option strong {
+    display: block;
+    font-size: 13px;
+}
+
+.sf-radio-option small {
+    display: block;
+    margin-top: 4px;
+    color: #94a3b8;
+    line-height: 1.5;
+}
+
+.sf-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.sf-checkbox input {
+    accent-color: #818cf8;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   FILE DROP ZONE
+========================================== */
+
+.sf-drop-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 28px 16px;
+    border: 2px dashed #475569;
+    border-radius: 12px;
+    background: #0f172a;
+    color: #e2e8f0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.sf-drop-zone svg {
+    color: #818cf8;
+}
+
+.sf-drop-zone span,
+.sf-drop-zone small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.sf-drop-zone:hover:not(:disabled),
+.sf-drop-zone-active {
+    border-color: #818cf8;
+    background: #312e8133;
+}
+
+.sf-file-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    background: #1e293b;
+    overflow-wrap: anywhere;
+}
+
+.sf-file-info svg {
+    color: #818cf8;
+    flex-shrink: 0;
+}
+
+.sf-file-info strong {
+    display: block;
+    font-size: 13px;
+}
+
+.sf-file-info small {
+    display: block;
+    margin-top: 5px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* ==========================================
+   PREVIEW & CONFLICT
+========================================== */
+
+.sf-preview-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.sf-preview-heading h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.sf-preview-heading span {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.sf-conflict-card {
+    padding: 16px;
+    border: 1px solid #92400e;
+    border-radius: 10px;
+    background: #42200633;
+    overflow-wrap: anywhere;
+}
+
+.sf-conflict-card h4 {
+    color: #fbbf24;
+}
+
+.sf-conflict-card p {
+    font-size: 13px;
+}
+
+.sf-conflict-card>small {
+    display: block;
+    margin-bottom: 16px;
+    color: #94a3b8;
+}
+
+.sf-replace-confirmation {
+    margin-top: 14px;
+    padding: 12px;
+    border: 1px solid #991b1b;
+    border-radius: 8px;
+    background: #450a0a44;
+    color: #fca5a5;
+}
+
+.sf-issue-details {
+    margin-top: 14px;
+    font-size: 12px;
+}
+
+.sf-issue-details summary,
+.sf-summary-card summary {
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.sf-issue-details ul {
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.sf-json-preview {
+    max-height: 260px;
+    overflow: auto;
+    padding: 14px;
+    background: #020617;
+    border-radius: 8px;
+    color: #a5b4fc;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   LOADING & SUCCESS
+========================================== */
+
+.sf-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    color: #a5b4fc;
+    font-size: 13px;
+}
+
+.sf-spinner {
+    animation: sf-spin 0.9s linear infinite;
+}
+
+@keyframes sf-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.sf-import-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 30px 12px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.sf-import-success svg {
+    color: #4ade80;
+}
+
+.sf-import-success h3,
+.sf-import-success p {
+    margin: 0;
+}
+
+.sf-import-success small {
+    color: #94a3b8;
+}
+
+/* ==========================================
+   INTEGRATION
+========================================== */
+
+.sf-page-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ==========================================
+   ACCESSIBILITY & RESPONSIVE
+========================================== */
+
+.sf-serialization-dialog :focus-visible,
+.sf-button:focus-visible {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .sf-serialization-dialog {
+        width: calc(100vw - 20px);
+        border-radius: 12px;
+    }
+
+    .sf-dialog-header,
+    .sf-dialog-body,
+    .sf-dialog-footer {
+        padding: 16px;
+    }
+
+    .sf-metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sf-three-columns {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .sf-dialog-footer .sf-button {
+        flex: 1;
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sf-spinner {
+        animation: none;
+    }
+
+    .sf-button,
+    .sf-icon-button {
+        transition: none;
+    }
+}

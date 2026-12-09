@@ -1,0 +1,355 @@
+/* =========================================
+   GAME MEDIA PANEL
+========================================= */
+
+.game-media-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.game-media-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.game-media-heading h2 {
+    margin: 0 0 8px;
+    color: #f8fafc;
+    font-size: 22px;
+}
+
+.game-media-heading p,
+.game-media-card>p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   SUMMARY
+========================================= */
+
+.game-media-summary {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.game-media-summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    background: #151e2e;
+}
+
+.game-media-summary-card>div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.game-media-summary-card svg {
+    flex-shrink: 0;
+    color: #818cf8;
+}
+
+.game-media-summary-card strong {
+    color: #f8fafc;
+    font-size: 30px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.game-media-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.game-media-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    background: #151e2e;
+}
+
+.game-media-card h3 {
+    margin: 0;
+    color: #f8fafc;
+    font-size: 17px;
+}
+
+.game-media-card>button {
+    align-self: flex-start;
+}
+
+/* =========================================
+   MEDIA LIST
+========================================= */
+
+.game-media-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.game-media-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    background: #0f172a;
+}
+
+.game-media-item-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 8px;
+    background: #1e293b;
+    color: #818cf8;
+}
+
+.game-media-item-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.game-media-item-info strong {
+    color: #f8fafc;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.game-media-item-info span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.game-media-item-info details {
+    margin-top: 4px;
+}
+
+.game-media-item-info summary {
+    color: #a5b4fc;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* =========================================
+   REFERENCES
+========================================= */
+
+.game-media-reference {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 10px;
+    border-left: 2px solid #6366f1;
+    background: #151e2e;
+}
+
+.game-media-reference>svg {
+    flex-shrink: 0;
+    color: #818cf8;
+}
+
+.game-media-reference>div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.game-media-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 180px;
+    padding: 20px;
+    border: 1px dashed #475569;
+    border-radius: 10px;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.game-media-empty strong {
+    color: #e2e8f0;
+}
+
+.game-media-empty span {
+    font-size: 13px;
+}
+
+/* =========================================
+   INTEGRITY REPORT
+========================================= */
+
+.game-media-issues {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.game-media-issue {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #334155;
+    border-radius: 9px;
+}
+
+.game-media-issue.warning {
+    border-color: #854d0e;
+    background: rgba(133, 77, 14, 0.15);
+    color: #fbbf24;
+}
+
+.game-media-issue.error {
+    border-color: #991b1b;
+    background: rgba(153, 27, 27, 0.15);
+    color: #fca5a5;
+}
+
+.game-media-issue>svg {
+    flex-shrink: 0;
+}
+
+.game-media-issue strong {
+    font-size: 14px;
+}
+
+.game-media-issue p {
+    margin: 7px 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.game-media-issue small {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+/* =========================================
+   FEEDBACK
+========================================= */
+
+.game-media-success,
+.game-media-error,
+.game-media-warning {
+    margin: 0;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.game-media-success {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #166534;
+    background: rgba(22, 101, 52, 0.15);
+    color: #86efac;
+}
+
+.game-media-error {
+    border: 1px solid #991b1b;
+    background: rgba(153, 27, 27, 0.15);
+    color: #fca5a5;
+}
+
+.game-media-error p {
+    margin: 4px 0;
+}
+
+.game-media-warning {
+    border: 1px solid #854d0e;
+    background: rgba(133, 77, 14, 0.15);
+    color: #fbbf24;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.game-media-panel button:focus-visible,
+.game-media-panel a:focus-visible,
+.game-media-panel summary:focus-visible {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+    .game-media-summary {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .game-media-card {
+        padding: 14px;
+    }
+
+    .game-media-summary-card {
+        padding: 12px;
+    }
+
+    .game-media-actions {
+        flex-direction: column;
+    }
+
+    .game-media-item {
+        padding: 10px;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    .game-media-summary {
+        grid-template-columns: 1fr;
+    }
+}

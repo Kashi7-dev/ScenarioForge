@@ -1,0 +1,712 @@
+/* ==========================================
+   GAME EDITOR WORKSPACE
+========================================== */
+
+.game-editor-page {
+    min-width: 0;
+}
+
+.editor-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 20px;
+
+    border: 1px solid #334155;
+    border-radius: 12px;
+
+    background: #151e2e;
+}
+
+.editor-header-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.editor-header-info h1 {
+    margin: 6px 0;
+
+    color: #f8fafc;
+    font-size: 24px;
+
+    overflow-wrap: anywhere;
+}
+
+.editor-header-info p {
+    margin: 0;
+
+    color: #94a3b8;
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+.editor-draft-label {
+    padding: 6px 12px;
+
+    border: 1px solid #4f46e5;
+    border-radius: 6px;
+
+    background: #312e81;
+    color: #c7d2fe;
+
+    font-size: 12px;
+}
+
+/* ==========================================
+   EDITOR NAVIGATION
+========================================== */
+
+.editor-navigation {
+    display: flex;
+    gap: 8px;
+
+    padding: 8px;
+
+    border: 1px solid #334155;
+    border-radius: 10px;
+
+    background: #101725;
+
+    overflow-x: auto;
+}
+
+.editor-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 12px 18px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #94a3b8;
+
+    font: inherit;
+    font-size: 14px;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+}
+
+.editor-tab-active {
+    background: #312e81;
+    color: #e0e7ff;
+
+    border-color: #4f46e5;
+}
+
+.editor-tab:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   WORKSPACE GRID
+========================================== */
+
+.editor-workspace {
+    display: grid;
+
+    grid-template-columns:
+        280px minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 20px;
+
+    min-height: 600px;
+}
+
+/* ==========================================
+   SCENE SIDEBAR
+========================================== */
+
+.editor-scene-list {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    border: 1px solid #334155;
+    border-radius: 12px;
+
+    background: #101725;
+
+    overflow: hidden;
+}
+
+.editor-scene-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 18px;
+
+    border-bottom: 1px solid #253044;
+}
+
+.editor-scene-list-header h2 {
+    margin: 0 0 5px;
+
+    color: #f1f5f9;
+    font-size: 17px;
+}
+
+.editor-scene-list-header span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.editor-scene-items {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    max-height: 600px;
+
+    overflow-y: auto;
+}
+
+.editor-scene-item {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: 1px solid #334155;
+    border-radius: 9px;
+
+    background: #151e2e;
+    color: #e2e8f0;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s;
+}
+
+.editor-scene-item:hover {
+    border-color: #64748b;
+    background: #1e293b;
+}
+
+.editor-scene-item-active,
+.editor-scene-item-active:hover {
+    border-color: #818cf8;
+    background: #312e81;
+}
+
+.editor-scene-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.editor-scene-number {
+    color: #a5b4fc;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.editor-scene-item strong {
+    font-size: 14px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.editor-start-badge {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 4px 7px;
+
+    border-radius: 5px;
+
+    background: #14532d;
+    color: #bbf7d0;
+
+    font-size: 10px;
+}
+
+.editor-scene-item-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.editor-scene-item-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.editor-scene-list-footer {
+    padding: 12px;
+
+    border-top: 1px solid #253044;
+}
+
+.editor-scene-list-footer button {
+    width: 100%;
+    justify-content: center;
+}
+
+.editor-scene-list-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 30px 10px;
+
+    color: #94a3b8;
+
+    text-align: center;
+}
+
+.editor-scene-list-empty p {
+    margin: 0;
+    color: #e2e8f0;
+}
+
+.editor-scene-list-empty span {
+    font-size: 12px;
+}
+
+/* ==========================================
+   SCENE PROPERTIES
+========================================== */
+
+.editor-properties {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+
+    min-width: 0;
+}
+
+.editor-properties-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    flex-wrap: wrap;
+}
+
+.editor-properties-heading h2 {
+    margin: 6px 0;
+
+    color: #f8fafc;
+    font-size: 22px;
+}
+
+.editor-properties-heading p {
+    margin: 0;
+
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.editor-property-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.editor-property-card {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+
+    min-width: 0;
+
+    padding: 24px;
+
+    border: 1px solid #334155;
+    border-radius: 12px;
+
+    background: #151e2e;
+}
+
+.editor-card-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #334155;
+
+    color: #a5b4fc;
+}
+
+.editor-card-heading h3 {
+    margin: 0;
+
+    color: #f1f5f9;
+    font-size: 16px;
+}
+
+.editor-property-card .admin-form-field input,
+.editor-property-card .admin-form-field textarea {
+    box-sizing: border-box;
+}
+
+.editor-readonly-input {
+    color: #94a3b8 !important;
+    cursor: default;
+}
+
+.editor-field-hint {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.editor-section-description {
+    margin: 0;
+
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   FORM ACTIONS
+========================================== */
+
+.editor-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    padding-top: 16px;
+
+    border-top: 1px solid #334155;
+}
+
+.editor-form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.editor-save-status {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.editor-property-card>.admin-button {
+    align-self: flex-start;
+}
+
+.game-editor-page button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   MEDIA PREVIEW
+========================================== */
+
+.editor-media-preview {
+    overflow: hidden;
+
+    border: 1px solid #334155;
+    border-radius: 10px;
+
+    background: #090e19;
+}
+
+.editor-media-preview img,
+.editor-media-preview video {
+    display: block;
+
+    width: 100%;
+    max-height: 340px;
+
+    object-fit: contain;
+}
+
+.editor-media-info {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.editor-media-info span {
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+/* ==========================================
+   CHOICE PREVIEW
+========================================== */
+
+.editor-choice-preview-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.editor-choice-preview {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 14px;
+
+    border: 1px solid #334155;
+    border-radius: 8px;
+
+    background: #101725;
+}
+
+.editor-choice-letter {
+    display: grid;
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    border-radius: 7px;
+
+    background: #312e81;
+    color: #c7d2fe;
+
+    font-weight: 700;
+}
+
+.editor-choice-preview>div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.editor-choice-preview strong {
+    color: #e2e8f0;
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+}
+
+.editor-choice-preview div span {
+    color: #94a3b8;
+    font-size: 11px;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   EMPTY STATES
+========================================== */
+
+.editor-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-height: 120px;
+
+    padding: 20px;
+
+    border: 1px dashed #475569;
+    border-radius: 10px;
+
+    color: #94a3b8;
+
+    text-align: center;
+    font-size: 13px;
+}
+
+.editor-empty-workspace {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    min-height: 450px;
+
+    padding: 30px;
+
+    border: 1px dashed #475569;
+    border-radius: 12px;
+
+    color: #94a3b8;
+
+    text-align: center;
+}
+
+.editor-empty-workspace h2 {
+    margin: 0;
+
+    color: #f1f5f9;
+    font-size: 22px;
+}
+
+.editor-empty-workspace p {
+    margin: 0;
+
+    max-width: 360px;
+
+    line-height: 1.7;
+}
+
+/* ==========================================
+   STATUS BAR
+========================================== */
+
+.editor-status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 12px 16px;
+
+    border: 1px solid #334155;
+    border-radius: 8px;
+
+    background: #101725;
+    color: #94a3b8;
+
+    font-size: 12px;
+}
+
+.editor-status-bar>div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.game-editor-page button:focus-visible,
+.game-editor-page a:focus-visible {
+    outline: 2px solid #818cf8;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+    .editor-workspace {
+        grid-template-columns:
+            230px minmax(0, 1fr);
+
+        gap: 14px;
+    }
+
+    .editor-property-card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 850px) {
+    .editor-workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .editor-scene-items {
+        max-height: 320px;
+    }
+
+    .editor-header-info h1 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .editor-header {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .editor-draft-label {
+        display: none;
+    }
+
+    .editor-property-card {
+        padding: 15px;
+    }
+
+    .editor-tab {
+        padding: 10px 14px;
+    }
+
+    .editor-form-buttons {
+        width: 100%;
+    }
+
+    .editor-form-buttons button {
+        flex: 1;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .editor-scene-item {
+        transition: none;
+    }
+}

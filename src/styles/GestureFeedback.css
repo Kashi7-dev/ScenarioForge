@@ -1,0 +1,143 @@
+/* ==========================================
+   GESTURE FEEDBACK
+========================================== */
+
+.gesture-feedback {
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 8;
+
+    pointer-events: none;
+
+    animation:
+        gesture-feedback-animation 0.65s ease both;
+}
+
+/* Gesture zones */
+
+.gesture-backward {
+    left: 0;
+    width: 33.333%;
+}
+
+.gesture-forward {
+    right: 0;
+    width: 33.333%;
+}
+
+.gesture-play,
+.gesture-pause {
+    left: 33.333%;
+    width: 33.333%;
+}
+
+/* Feedback circle */
+
+.gesture-feedback-circle {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    width: 110px;
+    height: 110px;
+
+    border-radius: 50%;
+
+    background: rgba(15, 23, 42, 0.72);
+
+    color: #ffffff;
+
+    backdrop-filter: blur(8px);
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.gesture-feedback-circle strong {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.gesture-feedback-circle span {
+    font-size: 11px;
+    color: #e2e8f0;
+}
+
+/* Animation */
+
+@keyframes gesture-feedback-animation {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    20% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.08);
+    }
+}
+
+/* Mobile touch behavior */
+
+.media-element.media-touch-enabled {
+    touch-action: manipulation;
+
+    user-select: none;
+
+    -webkit-user-select: none;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 700px) {
+    .gesture-feedback-circle {
+        width: 80px;
+        height: 80px;
+
+        gap: 3px;
+    }
+
+    .gesture-feedback-circle svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .gesture-feedback-circle strong {
+        font-size: 15px;
+    }
+
+    .gesture-feedback-circle span {
+        font-size: 9px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .gesture-feedback {
+        animation: none;
+        opacity: 1;
+    }
+}

@@ -1,0 +1,369 @@
+/* ==========================================
+   CHOICE EDITOR
+========================================== */
+
+.choice-editor {
+    min-width: 0;
+}
+
+.choice-editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding-bottom: 16px;
+    border-bottom: 1px solid #334155;
+}
+
+.choice-editor-title,
+.choice-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #a5b4fc;
+}
+
+.choice-editor-title h3,
+.choice-form-heading h3 {
+    margin: 0;
+
+    font-size: 16px;
+    color: #f1f5f9;
+}
+
+/* ==========================================
+   CHOICE LIST
+========================================== */
+
+.choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.choice-item {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    min-width: 0;
+    padding: 16px;
+
+    border: 1px solid #334155;
+    border-radius: 10px;
+
+    background: #101725;
+}
+
+.choice-item-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.choice-letter {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    border: 1px solid #4f46e5;
+    border-radius: 8px;
+
+    background: #312e81;
+    color: #c7d2fe;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.choice-item-text {
+    min-width: 0;
+
+    color: #e2e8f0;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   DESTINATION
+========================================== */
+
+.choice-destination {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #334155;
+    border-radius: 7px;
+
+    background: #151e2e;
+    color: #a5b4fc;
+
+    font-size: 12px;
+}
+
+.choice-destination svg {
+    flex-shrink: 0;
+}
+
+.choice-destination span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.choice-destination-ending {
+    color: #86efac;
+}
+
+.choice-destination-invalid {
+    border-color: #991b1b;
+    color: #fca5a5;
+}
+
+/* ==========================================
+   EFFECT TAGS
+========================================== */
+
+.choice-effect-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.choice-effect-tag {
+    padding: 5px 9px;
+
+    border-radius: 5px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.choice-effect-positive {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+.choice-effect-negative {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+.choice-effect-neutral {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* ==========================================
+   CHOICE ACTIONS
+========================================== */
+
+.choice-item-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding-top: 12px;
+    border-top: 1px solid #253044;
+}
+
+.choice-reorder-actions,
+.choice-edit-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.choice-editor button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   CHOICE FORM
+========================================== */
+
+.choice-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    min-width: 0;
+    padding: 20px;
+
+    border: 1px solid #6366f1;
+    border-radius: 10px;
+
+    background: #101725;
+}
+
+.choice-form-heading {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #334155;
+}
+
+.choice-form select,
+.choice-effect-row input {
+    box-sizing: border-box;
+
+    width: 100%;
+    min-height: 42px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #475569;
+    border-radius: 7px;
+
+    background: #090e19;
+    color: #e2e8f0;
+
+    font: inherit;
+    font-size: 14px;
+
+    color-scheme: dark;
+}
+
+.choice-form select:focus,
+.choice-effect-row input:focus {
+    outline: 2px solid #818cf8;
+    outline-offset: 1px;
+}
+
+.choice-warning {
+    padding: 12px;
+
+    border: 1px solid #92400e;
+    border-radius: 8px;
+
+    background: #422006;
+    color: #fde68a;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   STAT EFFECTS
+========================================== */
+
+.choice-effects-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.choice-effects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.choice-effect-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+    padding: 12px;
+
+    border: 1px solid #334155;
+    border-radius: 8px;
+
+    background: #151e2e;
+}
+
+.choice-effect-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.choice-effect-info label {
+    color: #e2e8f0;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+}
+
+.choice-effect-info span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.choice-effect-row input {
+    width: 100px;
+    flex-shrink: 0;
+
+    text-align: center;
+}
+
+/* ==========================================
+   FORM FOOTER
+========================================== */
+
+.choice-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    padding-top: 16px;
+
+    border-top: 1px solid #334155;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+    .choice-form {
+        padding: 14px;
+    }
+
+    .choice-item {
+        padding: 12px;
+    }
+
+    .choice-editor-header {
+        align-items: flex-start;
+    }
+
+    .choice-form-footer button {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .choice-effect-row {
+        gap: 10px;
+    }
+
+    .choice-effect-row input {
+        width: 85px;
+    }
+}
+
+@media (pointer: coarse) {
+    .choice-editor .admin-icon-button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}

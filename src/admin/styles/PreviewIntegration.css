@@ -1,0 +1,105 @@
+.sf-launch-preview {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+    padding: 10px 16px;
+
+    color: #ffffff;
+    background: #4f46e5;
+
+    border: 1px solid #6366f1;
+    border-radius: 8px;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 150ms ease,
+        border-color 150ms ease;
+}
+
+.sf-launch-preview:hover:not(:disabled) {
+    background: #4338ca;
+    border-color: #818cf8;
+}
+
+.sf-launch-preview:active:not(:disabled) {
+    background: #3730a3;
+}
+
+.sf-launch-preview:focus-visible {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 3px;
+}
+
+.sf-launch-preview:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.sf-launch-preview svg {
+    flex-shrink: 0;
+}
+
+.sf-launch-compact {
+    width: 40px;
+    min-width: 40px;
+    padding: 8px;
+}
+
+.sf-editor-preview-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.sf-scene-preview-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.sf-scene-preview-hint {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+
+    .sf-editor-preview-actions,
+    .sf-scene-preview-actions {
+        width: 100%;
+    }
+
+    .sf-scene-preview-actions .sf-launch-preview {
+        width: 100%;
+    }
+}
+
+@media (pointer: coarse) {
+    .sf-launch-preview {
+        min-height: 44px;
+    }
+
+    .sf-launch-compact {
+        width: 44px;
+        min-width: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sf-launch-preview {
+        transition: none;
+    }
+}

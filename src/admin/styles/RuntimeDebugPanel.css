@@ -1,0 +1,464 @@
+/* ==========================================
+   PREVIEW WORKSPACE
+   ========================================== */
+
+.sf-preview-workspace {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) minmax(300px, 360px);
+    align-items: start;
+    gap: 16px;
+    min-width: 0;
+}
+
+.sf-preview-workspace.sf-debug-hidden {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.sf-preview-main {
+    min-width: 0;
+}
+
+/* ==========================================
+   DEBUG PANEL
+   ========================================== */
+
+.sf-debug-panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: #151e2e;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    color: #e2e8f0;
+    font-size: 13px;
+}
+
+.sf-debug-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px;
+    border-bottom: 1px solid #334155;
+}
+
+.sf-debug-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sf-debug-heading>svg {
+    color: #818cf8;
+    flex-shrink: 0;
+}
+
+.sf-debug-heading h2 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.sf-debug-heading p {
+    margin: 4px 0 0;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.sf-debug-live {
+    font-size: 11px;
+    text-transform: capitalize;
+    color: #c7d2fe;
+    background: rgba(99, 102, 241, 0.15);
+    padding: 5px 8px;
+    border-radius: 5px;
+}
+
+/* ==========================================
+   SECTIONS
+   ========================================== */
+
+.sf-debug-section {
+    padding: 16px;
+    border-bottom: 1px solid #334155;
+}
+
+.sf-debug-section:last-child {
+    border-bottom: 0;
+}
+
+.sf-debug-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sf-debug-section h3 svg {
+    color: #94a3b8;
+}
+
+.sf-debug-count {
+    margin-left: auto;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.sf-debug-muted {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.sf-debug-details {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 10px;
+    margin: 0;
+    font-size: 11px;
+}
+
+.sf-debug-details dt {
+    color: #94a3b8;
+}
+
+.sf-debug-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   CURRENT NODE
+   ========================================== */
+
+.sf-debug-node {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.sf-debug-node strong {
+    color: #a5b4fc;
+    font-family: monospace;
+}
+
+.sf-debug-node>span {
+    font-size: 12px;
+}
+
+.sf-debug-tag {
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #334155;
+    color: #cbd5e1;
+}
+
+.sf-debug-ending {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    color: #4ade80;
+}
+
+/* ==========================================
+   STATS
+   ========================================== */
+
+.sf-debug-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.sf-debug-stat:last-child {
+    margin-bottom: 0;
+}
+
+.sf-debug-stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.sf-debug-stat-row small {
+    display: block;
+    margin-top: 3px;
+    font-size: 10px;
+    color: #94a3b8;
+    overflow-wrap: anywhere;
+}
+
+.sf-debug-stat-value {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+}
+
+.sf-debug-stat-value strong {
+    font-size: 17px;
+}
+
+.sf-debug-positive {
+    color: #4ade80;
+    font-size: 11px;
+}
+
+.sf-debug-negative {
+    color: #f87171;
+    font-size: 11px;
+}
+
+.sf-debug-progress {
+    height: 6px;
+    overflow: hidden;
+    background: #334155;
+    border-radius: 99px;
+}
+
+.sf-debug-progress>div {
+    height: 100%;
+    background: #818cf8;
+    border-radius: inherit;
+    transition: width 200ms ease;
+}
+
+.sf-debug-stat-range {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+/* ==========================================
+   CHOICE HISTORY
+   ========================================== */
+
+.sf-debug-history {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.sf-debug-history-item {
+    padding: 10px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 6px;
+}
+
+.sf-debug-history-item summary,
+.sf-debug-raw summary {
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.sf-debug-panel pre {
+    max-height: 300px;
+    overflow: auto;
+    padding: 10px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #020617;
+    border-radius: 6px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #cbd5e1;
+}
+
+/* ==========================================
+   EVENT LOG
+   ========================================== */
+
+.sf-debug-log-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.sf-debug-log-toolbar select {
+    flex: 1;
+    min-width: 0;
+    min-height: 34px;
+    padding: 6px 8px;
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    color: #e2e8f0;
+    font: inherit;
+    font-size: 12px;
+}
+
+.sf-debug-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    color: #cbd5e1;
+    cursor: pointer;
+}
+
+.sf-debug-icon-button:hover {
+    color: #f87171;
+}
+
+.sf-debug-log {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 12px;
+    background: #020617;
+    border-radius: 8px;
+}
+
+.sf-debug-log-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #1e293b;
+    font-family: monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.sf-debug-log-entry:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.sf-debug-log-entry time {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.sf-debug-event-type {
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.sf-debug-event-init {
+    color: #94a3b8;
+}
+
+.sf-debug-event-node {
+    color: #c4b5fd;
+}
+
+.sf-debug-event-choice {
+    color: #4ade80;
+}
+
+.sf-debug-event-stat {
+    color: #60a5fa;
+}
+
+.sf-debug-event-finish {
+    color: #fbbf24;
+}
+
+.sf-debug-event-state {
+    color: #67e8f9;
+}
+
+/* ==========================================
+   RAW STATE & ACTIONS
+   ========================================== */
+
+.sf-debug-copy-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 38px;
+    margin-top: 14px;
+    padding: 8px;
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    color: #e2e8f0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.sf-debug-copy-button:hover {
+    background: #334155;
+}
+
+.sf-debug-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 16px;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.sf-debug-error {
+    margin: 12px;
+    padding: 12px;
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.sf-debug-panel button:focus-visible,
+.sf-debug-panel select:focus-visible,
+.sf-debug-panel summary:focus-visible {
+    outline: 2px solid #818cf8;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1200px) {
+    .sf-preview-workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (pointer: coarse) {
+    .sf-debug-icon-button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .sf-debug-copy-button,
+    .sf-debug-log-toolbar select {
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sf-debug-progress>div {
+        transition: none;
+    }
+}

@@ -1,0 +1,187 @@
+/* ==========================
+   CUSTOM VIDEO CONTROLS
+   ========================== */
+
+.video-controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 20px 18px 12px;
+
+    background: linear-gradient(transparent,
+            rgba(2, 6, 23, 0.85) 35%,
+            rgba(2, 6, 23, 0.98));
+
+    color: #f8fafc;
+}
+
+.video-controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.video-controls-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Buttons */
+
+.video-control-button {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #f8fafc;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.video-control-button:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.video-control-button:focus-visible,
+.video-speed:focus-visible,
+.video-progress:focus-visible,
+.video-volume:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* Progress bar */
+
+.video-progress,
+.video-volume {
+    appearance: none;
+    -webkit-appearance: none;
+
+    height: 5px;
+    border-radius: 10px;
+
+    cursor: pointer;
+    accent-color: #60a5fa;
+}
+
+.video-progress {
+    width: 100%;
+    margin: 6px 0;
+}
+
+.video-volume {
+    width: 75px;
+    background: #334155;
+}
+
+.video-progress::-webkit-slider-thumb,
+.video-volume::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 13px;
+    height: 13px;
+
+    border-radius: 50%;
+    background: #60a5fa;
+}
+
+.video-progress::-moz-range-thumb,
+.video-volume::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #60a5fa;
+}
+
+/* Time */
+
+.video-time {
+    color: #cbd5e1;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Playback speed */
+
+.video-speed {
+    padding: 7px 8px;
+
+    border: 1px solid #334155;
+    border-radius: 7px;
+
+    background: #111827;
+    color: #f8fafc;
+
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+    .video-controls {
+        padding: 16px 10px 8px;
+        gap: 6px;
+    }
+
+    .video-controls-row {
+        gap: 4px;
+        flex-wrap: wrap;
+    }
+
+    .video-controls-group {
+        gap: 4px;
+    }
+
+    .video-control-button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .video-volume,
+    .video-skip {
+        display: none;
+    }
+
+    .video-time {
+        font-size: 11px;
+    }
+
+    .video-speed {
+        min-height: 36px;
+    }
+
+    .video-progress {
+        height: 7px;
+        margin: 10px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .video-control-button {
+        transition: none;
+    }
+}

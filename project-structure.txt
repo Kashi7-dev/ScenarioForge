@@ -1,0 +1,291 @@
+Folder PATH listing for volume DATA
+Volume serial number is B6F5-27DF
+D:\PROJECTS\SCENARIO-FORGE\SRC
+|   App.css
+|   App.tsx
+|   index.css
+|   main.tsx
+|   
++---admin
+|   +---components
+|   |   |   AdminHeader.tsx
+|   |   |   AdminSidebar.tsx
+|   |   |   ConfirmDialog.tsx
+|   |   |   GameCard.tsx
+|   |   |   GameFormDialog.tsx
+|   |   |   StatCard.tsx
+|   |   |   
+|   |   +---editor
+|   |   |   |   ChoiceEditor.tsx
+|   |   |   |   ChoiceForm.tsx
+|   |   |   |   EndingForm.tsx
+|   |   |   |   EndingList.tsx
+|   |   |   |   EndingProperties.tsx
+|   |   |   |   GameMediaPanel.tsx
+|   |   |   |   InteractionEditor.tsx
+|   |   |   |   SceneList.tsx
+|   |   |   |   SceneProperties.tsx
+|   |   |   |   StatCard.tsx
+|   |   |   |   StatForm.tsx
+|   |   |   |   StatsEditor.tsx
+|   |   |   |   
+|   |   |   \---validation
+|   |   |           GraphDiagnostics.tsx
+|   |   |           ValidationIssueList.tsx
+|   |   |           ValidationOverview.tsx
+|   |   |           ValidationPanel.tsx
+|   |   |           
+|   |   +---media
+|   |   |       MediaAssignment.tsx
+|   |   |       MediaCard.tsx
+|   |   |       MediaDialogs.tsx
+|   |   |       MediaGrid.tsx
+|   |   |       MediaLibrary.tsx
+|   |   |       MediaPickerDialog.tsx
+|   |   |       MediaToolbar.tsx
+|   |   |       
+|   |   \---serialization
+|   |           ExportGameButton.tsx
+|   |           ExportGameDialog.tsx
+|   |           ImportGameButton.tsx
+|   |           ImportGameDialog.tsx
+|   |           SerializationDialog.tsx
+|   |           SerializationFeedback.tsx
+|   |           
+|   +---constants
+|   |       mediaConfig.ts
+|   |       
+|   +---hooks
+|   |       useGameValidation.ts
+|   |       useVideoMetadata.ts
+|   |       
+|   +---layouts
+|   |       AdminLayout.tsx
+|   |       
+|   +---pages
+|   |       DashboardPage.tsx
+|   |       GameEditorPage.tsx
+|   |       GamesPage.tsx
+|   |       MediaPage.tsx
+|   |       PreviewPage.tsx
+|   |       SettingsPage.css
+|   |       SettingsPage.tsx
+|   |       
+|   +---preview
+|   |   |   constants.ts
+|   |   |   index.ts
+|   |   |   previewNavigation.ts
+|   |   |   previewSessionService.ts
+|   |   |   snapshotService.ts
+|   |   |   types.ts
+|   |   |   usePreviewStore.ts
+|   |   |   
+|   |   +---components
+|   |   |       PreviewErrorBoundary.tsx
+|   |   |       PreviewLaunchButton.tsx
+|   |   |       PreviewPlayer.tsx
+|   |   |       
+|   |   \---debug
+|   |           debugService.ts
+|   |           RuntimeDebugPanel.tsx
+|   |           types.ts
+|   |           useRuntimeDebugStore.ts
+|   |           
+|   +---services
+|   |       gameImportService.ts
+|   |       interactionService.ts
+|   |       mediaAssignmentService.ts
+|   |       mediaLifecycleService.ts
+|   |       mediaReferenceService.ts
+|   |       mediaService.ts
+|   |       
+|   +---stores
+|   |       mediaStoreSmokeTest.ts
+|   |       useGameStore.ts
+|   |       useMediaStore.ts
+|   |       
+|   +---styles
+|   |       AdminStudio.css
+|   |       ChoiceEditor.css
+|   |       EndingEditor.css
+|   |       GameEditor.css
+|   |       GameManagement.css
+|   |       GameMediaPanel.css
+|   |       InteractionEditor.css
+|   |       MediaAssignment.css
+|   |       MediaLibrary.css
+|   |       PreviewIntegration.css
+|   |       PreviewPlayer.css
+|   |       RuntimeDebugPanel.css
+|   |       Serialization.css
+|   |       StatsEditor.css
+|   |       ValidationPanel.css
+|   |       
+|   +---types
+|   |       admin.ts
+|   |       media.ts
+|   |       
+|   \---utils
+|           endingFactory.ts
+|           gameFactory.ts
+|           mediaValidation.ts
+|           sceneFactory.ts
+|           
++---assets
+|       hero.png
+|       react.svg
+|       vite.svg
+|       
++---components
+|       ChoicePanel.tsx
+|       DialogueBox.tsx
+|       FullscreenButton.tsx
+|       GamePlayer.tsx
+|       GestureFeedback.tsx
+|       InteractiveStage.tsx
+|       KeyboardHints.tsx
+|       MediaPlayer.tsx
+|       ResultScreen.tsx
+|       SceneAnnouncer.tsx
+|       SceneRenderer.tsx
+|       StatsDisplay.tsx
+|       VideoControls.tsx
+|       
++---data
+|       demoGame.ts
+|       
++---engine
+|       GameEngine.ts
+|       
++---hooks
+|       getNextSceneMedia.ts
+|       useAutoHideControls.ts
+|       useDecisionTrigger.ts
+|       useFullscreen.ts
+|       useKeyboardPreference.ts
+|       useKeyboardShortcuts.ts
+|       useMediaPreload.ts
+|       useSceneFocus.ts
+|       useTouchGestures.ts
+|       useVideoPlayer.ts
+|       
++---persistence
+|   |   constants.ts
+|   |   database.ts
+|   |   errors.ts
+|   |   index.ts
+|   |   types.ts
+|   |   
+|   +---backup
+|   |       backupManifest.ts
+|   |       backupRestoreCoordinator.ts
+|   |       backupRestoreService.ts
+|   |       backupService.ts
+|   |       backupValidation.ts
+|   |       types.ts
+|   |       
+|   +---components
+|   |       PersistenceGate.tsx
+|   |       
+|   +---repositories
+|   |       gameRepository.ts
+|   |       mediaRepository.ts
+|   |       settingsRepository.ts
+|   |       
+|   +---services
+|   |   |   gamePersistenceService.ts
+|   |   |   mediaBinaryService.ts
+|   |   |   mediaPersistenceService.ts
+|   |   |   mediaWriteQueue.ts
+|   |   |   objectUrlManager.ts
+|   |   |   
+|   |   \---recovery
+|   |           gameRecoveryService.ts
+|   |           index.ts
+|   |           mediaReferenceResolver.ts
+|   |           types.ts
+|   |           
+|   +---stores
+|   |       useMediaPersistenceStore.ts
+|   |       usePersistenceStore.ts
+|   |       
+|   \---styles
+|           Persistence.css
+|           
++---serialization
+|   |   constants.ts
+|   |   index.ts
+|   |   migrations.ts
+|   |   types.ts
+|   |   versioning.ts
+|   |   
+|   +---export
+|   |       downloadService.ts
+|   |       filenameUtils.ts
+|   |       gameExporter.ts
+|   |       mediaPortability.ts
+|   |       types.ts
+|   |       
+|   +---import
+|   |       conflictResolver.ts
+|   |       fileReader.ts
+|   |       gameImporter.ts
+|   |       jsonParser.ts
+|   |       types.ts
+|   |       
+|   \---schemas
+|           documentSchema.ts
+|           gameSchema.ts
+|           
++---services
+|       MediaPreloader.ts
+|       
++---styles
+|       DialogueBox.css
+|       GestureFeedback.css
+|       KeyboardHints.css
+|       MediaContent.css
+|       MediaPlayer.css
+|       Responsive.css
+|       ResultScreen.css
+|       VideoControls.css
+|       
++---types
+|       game.ts
+|       
++---utils
+|       getNextSceneMedia.ts
+|       networkPolicy.ts
+|       resolveInteraction.ts
+|       
+\---validation
+    |   constants.ts
+    |   index.ts
+    |   types.ts
+    |   validationUtils.ts
+    |   
+    +---engine
+    |       ruleRegistry.ts
+    |       types.ts
+    |       validationContext.ts
+    |       ValidationEngine.ts
+    |       
+    +---graph
+    |       cycleDetection.ts
+    |       deadEndAnalysis.ts
+    |       graphBuilder.ts
+    |       graphTraversal.ts
+    |       reachability.ts
+    |       stronglyConnected.ts
+    |       types.ts
+    |       
+    \---rules
+            choiceRules.ts
+            endingRules.ts
+            gameRules.ts
+            graphSafetyRules.ts
+            mediaRules.ts
+            reachabilityRules.ts
+            sceneRules.ts
+            statRules.ts
+            
