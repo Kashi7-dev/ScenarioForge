@@ -84,6 +84,21 @@ function validatePublicUrl(value: unknown, label: string): string {
 
   return parsed.toString();
 }
+function resolveGameMediaUrl(value: string, label: string): string {
+  if (!value.trim()) {
+    throw new Error(`${label}: media URL is empty or missing.`);
+  }
+
+  // Resolve same-origin relative paths.
+  if (value.startsWith("/") && !value.startsWith("//")) {
+    const absoluteUrl = new URL(value, window.location.origin);
+
+    return validatePublicUrl(absoluteUrl.toString(), label);
+  }
+
+  // Absolute HTTP/HTTPS URLs.
+  return validatePublicUrl(value, label);
+}
 
 async function getAccessToken(): Promise<string> {
   const {
@@ -231,7 +246,7 @@ export const cloudMediaService = {
           );
         }
 
-        media.url = validatePublicUrl(media.url, location);
+        media.url = resolveGameMediaUrl(media.url, location);
         return;
       }
 
