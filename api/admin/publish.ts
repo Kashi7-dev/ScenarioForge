@@ -86,8 +86,19 @@ function validateSnapshot(snapshot: any): string | null {
   ].filter(Boolean);
 
   for (const media of mediaItems) {
-    if (typeof media.url !== "string" || !/^https?:\/\//i.test(media.url)) {
-      return "Snapshot contains an invalid media URL.";
+    if (
+      !media ||
+      typeof media.url !== "string" ||
+      !/^https?:\/\/\S+$/i.test(media.url)
+    ) {
+      console.error("Invalid media found in snapshot:", {
+        mediaId: media?.mediaId,
+        url: media?.url,
+      });
+
+      return `Snapshot contains an invalid media URL (mediaId: ${
+        media?.mediaId ?? "unknown"
+      }).`;
     }
   }
 

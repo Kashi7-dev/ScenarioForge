@@ -65,6 +65,26 @@ function resolveContentType(record: MediaRecord): string {
   return contentType;
 }
 
+function validatePublicUrl(value: unknown, label: string): string {
+  if (typeof value !== "string" || !value.trim()) {
+    throw new Error(`${label}: media URL is empty or missing.`);
+  }
+
+  let parsed: URL;
+
+  try {
+    parsed = new URL(value);
+  } catch {
+    throw new Error(`${label}: invalid media URL.`);
+  }
+
+  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+    throw new Error(`${label}: media URL must use HTTP or HTTPS.`);
+  }
+
+  return parsed.toString();
+}
+
 async function getAccessToken(): Promise<string> {
   const {
     data: { session },
@@ -134,6 +154,11 @@ async function uploadLocalMedia(
     throw new Error("Invalid signed upload response.");
   }
 
+  const publicUrl = validatePublicUrl(
+    result.publicUrl,
+    `Uploaded media ${mediaId}`,
+  );
+
   const { error: uploadError } = await supabase.storage
     .from(BUCKET_NAME)
     .uploadToSignedUrl(result.path, result.token, record.blob, {
@@ -147,16 +172,10 @@ async function uploadLocalMedia(
     );
   }
 
-  return result.publicUrl;
+  return publicUrl;
 }
 
 export const cloudMediaService = {
-  /**
-   * Upload local media using server-authorized signed URLs,
-   * then prepare an independent cloud-ready Game snapshot.
-   *
-   * The original IndexedDB Game is never modified.
-   */
   async prepareGameForPublishing(game: Game): Promise<PreparedGameResult> {
     if (!game.id?.trim()) {
       throw new Error("Game ID is required.");
@@ -166,18 +185,24 @@ export const cloudMediaService = {
     const uploadedUrls = new Map<string, string>();
     let uploadedMediaCount = 0;
 
-    async function prepareMedia(media: GameMedia | undefined): Promise<void> {
+    async function prepareMedia(
+      media: GameMedia | undefined,
+      location: string,
+    ): Promise<void> {
       if (!media) return;
 
+      if (typeof media.url !== "string") {
+        throw new Error(`${location}: media URL is missing.`);
+      }
+
       if (!media.mediaId) {
-        if (media.url.toLowerCase().startsWith("blob:")) {
-          throw new Error("A local media reference is missing mediaId.");
+        if (/^(blob:|data:)/i.test(media.url)) {
+          throw new Error(
+            `${location}: local media reference is missing mediaId.`,
+          );
         }
 
-        if (!media.url.trim()) {
-          throw new Error("Media URL is empty.");
-        }
-
+        media.url = validatePublicUrl(media.url, location);
         return;
       }
 
@@ -192,7 +217,9 @@ export const cloudMediaService = {
       const record = await mediaRepository.getById(mediaId);
 
       if (!record) {
-        throw new Error(`Media Library asset not found: ${mediaId}`);
+        throw new Error(
+          `${location}: Media Library asset not found (${mediaId}).`,
+        );
       }
 
       if (record.asset.source === "local") {
@@ -204,22 +231,21 @@ export const cloudMediaService = {
         return;
       }
 
-      const remoteUrl = record.asset.url;
-
-      if (!remoteUrl || !/^https?:\/\//i.test(remoteUrl)) {
-        throw new Error(`Invalid remote media URL: ${mediaId}`);
-      }
+      const remoteUrl = validatePublicUrl(
+        record.asset.url,
+        `${location} remote media ${mediaId}`,
+      );
 
       uploadedUrls.set(mediaId, remoteUrl);
       media.url = remoteUrl;
     }
 
     for (const scene of snapshot.scenes) {
-      await prepareMedia(scene.media);
+      await prepareMedia(scene.media, `Scene ${scene.id}`);
     }
 
     for (const ending of snapshot.endings) {
-      await prepareMedia(ending.media);
+      await prepareMedia(ending.media, `Ending ${ending.id}`);
     }
 
     return {
