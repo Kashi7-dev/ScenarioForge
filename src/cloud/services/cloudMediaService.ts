@@ -190,7 +190,23 @@ export const cloudMediaService = {
       location: string,
     ): Promise<void> {
       if (!media) return;
-
+      console.log("[Publish Media Diagnostic]", {
+        location,
+        mediaId: media.mediaId ?? null,
+        url: media.url,
+        urlType:
+          typeof media.url !== "string"
+            ? "invalid-type"
+            : media.url.startsWith("blob:")
+              ? "blob"
+              : media.url.startsWith("data:")
+                ? "data"
+                : /^https?:\/\//i.test(media.url)
+                  ? "http"
+                  : media.url.startsWith("/")
+                    ? "relative"
+                    : "other",
+      });
       if (typeof media.url !== "string") {
         throw new Error(`${location}: media URL is missing.`);
       }
