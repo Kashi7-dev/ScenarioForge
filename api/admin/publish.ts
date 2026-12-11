@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { randomUUID } from "node:crypto";
-import { requireAdmin } from "../_lib/requireAdmin";
-import { supabaseAdmin } from "../_lib/supabaseAdmin";
+import { requireAdmin } from "../_lib/requireAdmin.js";
+import { supabaseAdmin } from "../_lib/supabaseAdmin.js";
 
 const TABLE = "published_games";
 
