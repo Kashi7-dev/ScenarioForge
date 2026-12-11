@@ -148,7 +148,37 @@ export const publishService = {
    * Unpublish will be migrated to the secure API
    * in the next step.
    */
-  async unpublishGame(_gameId: string): Promise<void> {
-    throw new Error("Unpublish API has not been implemented yet.");
+  async unpublishGame(gameId: string): Promise<void> {
+    if (!gameId?.trim()) {
+      throw new Error("Game ID is required.");
+    }
+
+    const accessToken = await getAccessToken();
+
+    const response = await fetch("/api/admin/unpublish", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: JSON.stringify({
+        gameId,
+      }),
+    });
+
+    const result = (await response.json()) as {
+      game_id?: string;
+      slug?: string;
+      status?: string;
+      error?: string;
+    };
+
+    if (!response.ok) {
+      throw new Error(result.error ?? "Unable to unpublish game.");
+    }
+
+    if (result.game_id !== gameId || result.status !== "unpublished") {
+      throw new Error("Invalid unpublish API response.");
+    }
   },
 };
