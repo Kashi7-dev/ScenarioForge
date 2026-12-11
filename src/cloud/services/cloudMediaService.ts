@@ -194,7 +194,20 @@ export const cloudMediaService = {
       if (typeof media.url !== "string") {
         throw new Error(`${location}: media URL is missing.`);
       }
-
+      console.log("[Publish Media Diagnostic]", {
+        location,
+        mediaId: media.mediaId ?? null,
+        url: media.url,
+        urlType: media.url?.startsWith("blob:")
+          ? "blob"
+          : media.url?.startsWith("data:")
+            ? "data"
+            : /^https?:\/\//i.test(media.url)
+              ? "http"
+              : media.url?.startsWith("/")
+                ? "relative"
+                : "other",
+      });
       if (!media.mediaId) {
         if (/^(blob:|data:)/i.test(media.url)) {
           throw new Error(
