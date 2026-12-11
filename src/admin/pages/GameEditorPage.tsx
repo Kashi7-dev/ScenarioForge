@@ -10,7 +10,7 @@ import {
   Plus,
   ShieldCheck,
 } from "lucide-react";
-import ExportGameButton from "../components/serialization/ExportGameButton";
+
 import { Link, useParams } from "react-router-dom";
 
 import type { Game } from "../../types/game";
@@ -29,16 +29,23 @@ import StatsEditor from "../components/editor/StatsEditor";
 
 import ConfirmDialog from "../components/ConfirmDialog";
 
-import "../styles/GameManagement.css";
+import ExportGameButton from "../components/serialization/ExportGameButton";
 
-import "../styles/GameEditor.css";
+import PublishGameButton from "../components/PublishGameButton";
+
 import GameMediaPanel from "../components/editor/GameMediaPanel";
+
 import ValidationPanel from "../components/editor/validation/ValidationPanel";
 
 import useGameValidation from "../hooks/useGameValidation";
 
 import type { ValidationIssue } from "../../validation";
+
 import PreviewLaunchButton from "../preview/components/PreviewLaunchButton";
+
+import "../styles/GameManagement.css";
+
+import "../styles/GameEditor.css";
 
 interface GameEditorWorkspaceProps {
   game: Game;
@@ -70,11 +77,13 @@ function GameEditorWorkspace({ game }: GameEditorWorkspaceProps) {
   );
 
   const [deleteSceneId, setDeleteSceneId] = useState<string | null>(null);
+
   const validation = useGameValidation(game);
 
   const [requestedEndingId, setRequestedEndingId] = useState<
     string | undefined
   >(undefined);
+
   // =====================================
   // DERIVED DATA
   // =====================================
@@ -143,18 +152,15 @@ function GameEditorWorkspace({ game }: GameEditorWorkspaceProps) {
   }
 
   // =====================================
-  // RENDER
+  // VALIDATION NAVIGATION
   // =====================================
 
   function handleValidationNavigate(issue: ValidationIssue): void {
-    // Ignore issues from another game.
-
     if (issue.gameId !== game.id) {
       return;
     }
 
     // Navigate to a scene.
-
     if (issue.sceneId) {
       const scene = game.scenes.find((item) => item.id === issue.sceneId);
 
@@ -166,7 +172,6 @@ function GameEditorWorkspace({ game }: GameEditorWorkspaceProps) {
     }
 
     // Navigate to an ending.
-
     if (issue.endingId) {
       const ending = game.endings.find((item) => item.id === issue.endingId);
 
@@ -178,11 +183,14 @@ function GameEditorWorkspace({ game }: GameEditorWorkspaceProps) {
     }
 
     // Navigate to stat definitions.
-
     if (issue.category === "stat") {
       setActiveTab("stats");
     }
   }
+
+  // =====================================
+  // RENDER
+  // =====================================
 
   return (
     <div className="admin-page game-editor-page">
@@ -207,23 +215,19 @@ function GameEditorWorkspace({ game }: GameEditorWorkspaceProps) {
         </div>
 
         <div className="sf-page-actions">
-          <div className="sf-page-actions">
-            <span className="editor-draft-label">Draft</span>
-
-            <ExportGameButton game={game} />
-
-            <PreviewLaunchButton
-              gameId={game.id}
-              mode="draft"
-              autoStart={true}
-              returnTo="editor"
-              disabled={
-                !game.scenes.some((scene) => scene.id === game.startSceneId)
-              }
-            />
-          </div>
+          <PublishGameButton gameId={game.id} />
 
           <ExportGameButton game={game} />
+
+          <PreviewLaunchButton
+            gameId={game.id}
+            mode="draft"
+            autoStart={true}
+            returnTo="editor"
+            disabled={
+              !game.scenes.some((scene) => scene.id === game.startSceneId)
+            }
+          />
         </div>
       </header>
 
@@ -240,7 +244,7 @@ function GameEditorWorkspace({ game }: GameEditorWorkspaceProps) {
           aria-pressed={activeTab === "scenes"}
           onClick={() => {
             setRequestedEndingId(undefined);
-            setActiveTab("endings");
+            setActiveTab("scenes");
           }}
         >
           <Layers size={18} />
@@ -290,6 +294,8 @@ function GameEditorWorkspace({ game }: GameEditorWorkspaceProps) {
           <Image size={18} />
           Media
         </button>
+
+        {/* VALIDATION TAB */}
 
         <button
           type="button"
@@ -369,7 +375,17 @@ function GameEditorWorkspace({ game }: GameEditorWorkspaceProps) {
       ===================================== */}
 
       {activeTab === "stats" && <StatsEditor key={game.id} game={game} />}
+
+      {/* =====================================
+          MEDIA MANAGEMENT
+      ===================================== */}
+
       {activeTab === "media" && <GameMediaPanel key={game.id} game={game} />}
+
+      {/* =====================================
+          VALIDATION
+      ===================================== */}
+
       {activeTab === "validation" && (
         <ValidationPanel
           game={game}
@@ -377,6 +393,7 @@ function GameEditorWorkspace({ game }: GameEditorWorkspaceProps) {
           onNavigate={handleValidationNavigate}
         />
       )}
+
       {/* =====================================
           EDITOR STATUS BAR
       ===================================== */}

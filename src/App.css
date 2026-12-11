@@ -718,3 +718,8 @@
     transform: none;
   }
 }
+@keyframes scenarioforge-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
