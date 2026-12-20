@@ -6,6 +6,7 @@ import {
   Workflow,
   PlayCircle,
   X,
+  Clapperboard,
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
@@ -32,6 +33,12 @@ const navigation = [
     label: "Media Library",
     path: "/admin/media",
     icon: Images,
+    end: false,
+  },
+  {
+    label: "Promotional Studio",
+    path: "/admin/promotional-studio",
+    icon: Clapperboard,
     end: false,
   },
   {

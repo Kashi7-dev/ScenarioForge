@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { Link, useParams, useSearchParams } from "react-router-dom";
-
+import type { Game } from "../../types/game";
 import {
   ArrowLeft,
   Play,
@@ -30,7 +30,181 @@ import RuntimeDebugPanel from "../preview/debug/RuntimeDebugPanel";
 
 import "../styles/PreviewPlayer.css";
 import "../styles/RuntimeDebugPanel.css";
+// ==========================================
+// SIMULATOR PREVIEW WORKSPACE
+// ==========================================
 
+interface SimulatorPreviewWorkspaceProps {
+  gameId: string;
+}
+
+function SimulatorPreviewWorkspace({ gameId }: SimulatorPreviewWorkspaceProps) {
+  const session = usePreviewStore((state) => state.session);
+
+  const issues = usePreviewStore((state) => state.issues);
+
+  const openPreviewFromGame = usePreviewStore(
+    (state) => state.openPreviewFromGame,
+  );
+
+  const startPreview = usePreviewStore((state) => state.startPreview);
+
+  const closePreview = usePreviewStore((state) => state.closePreview);
+
+  const clearIssues = usePreviewStore((state) => state.clearIssues);
+
+  const [receivedGame, setReceivedGame] = useState(false);
+
+  const [error, setError] = useState<string | null>(null);
+
+  const sessionRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+
+    function sendReady() {
+      if (!window.parent || window.parent === window) {
+        setError("Simulator must run inside an iframe.");
+        return;
+      }
+
+      window.parent.postMessage(
+        {
+          type: "SIMULATOR_READY",
+          gameId,
+        },
+        window.location.origin,
+      );
+    }
+
+    function handleMessage(event: MessageEvent) {
+      // Only accept messages from the same-origin parent.
+      if (event.source !== window.parent) {
+        return;
+      }
+
+      if (event.origin !== window.location.origin) {
+        return;
+      }
+
+      const data = event.data;
+
+      if (!data || typeof data !== "object") {
+        return;
+      }
+
+      if (data.type !== "SIMULATOR_GAME_UPDATE") {
+        return;
+      }
+
+      if (data.gameId !== gameId) {
+        return;
+      }
+
+      const game = data.game as Game;
+
+      if (
+        !game ||
+        typeof game !== "object" ||
+        game.id !== gameId ||
+        !Array.isArray(game.scenes) ||
+        !Array.isArray(game.endings) ||
+        !Array.isArray(game.stats)
+      ) {
+        setError("Received an invalid Game snapshot.");
+        return;
+      }
+
+      const result = openPreviewFromGame(game, {
+        mode: "draft",
+      });
+
+      if (!result.success) {
+        setError(result.issues.map((issue) => issue.message).join("; "));
+
+        return;
+      }
+
+      if (!mounted) {
+        return;
+      }
+
+      sessionRef.current = result.data.id;
+
+      setError(null);
+
+      setReceivedGame(true);
+
+      startPreview(result.data.id);
+
+      // Confirm successful reception.
+      window.parent.postMessage(
+        {
+          type: "SIMULATOR_GAME_RECEIVED",
+          gameId,
+        },
+        window.location.origin,
+      );
+    }
+
+    window.addEventListener("message", handleMessage);
+
+    clearIssues();
+
+    sendReady();
+
+    return () => {
+      mounted = false;
+
+      window.removeEventListener("message", handleMessage);
+
+      const current = usePreviewStore.getState().session;
+
+      if (current && current.id === sessionRef.current) {
+        closePreview();
+      }
+    };
+  }, [gameId, openPreviewFromGame, startPreview, closePreview, clearIssues]);
+
+  const activeSession =
+    session &&
+    session.snapshot.sourceGameId === gameId &&
+    session.id === sessionRef.current
+      ? session
+      : null;
+
+  return (
+    <div className="sf-simulator-preview">
+      {error && (
+        <div className="sf-simulator-preview-error" role="alert">
+          <AlertTriangle size={20} />
+
+          <span>{error}</span>
+        </div>
+      )}
+
+      {issues.length > 0 && (
+        <div className="sf-simulator-preview-error" role="alert">
+          {issues.map((issue, index) => (
+            <p key={`${issue.code}-${index}`}>{issue.message}</p>
+          ))}
+        </div>
+      )}
+
+      {!receivedGame && !error && (
+        <div className="sf-simulator-preview-loading">
+          <RefreshCw size={24} />
+
+          <p>Waiting for Game snapshot...</p>
+        </div>
+      )}
+
+      {activeSession && (
+        <PreviewPlayer key={activeSession.id} session={activeSession} />
+      )}
+    </div>
+  );
+}
 // ==========================================
 // PREVIEW WORKSPACE
 // ==========================================
@@ -454,6 +628,14 @@ export default function PreviewPage() {
 
         <Link to="/admin/games">Back to Games</Link>
       </div>
+    );
+  }
+
+  const isSimulator = searchParams.get("simulator") === "1";
+
+  if (isSimulator) {
+    return (
+      <SimulatorPreviewWorkspace key={`simulator:${gameId}`} gameId={gameId} />
     );
   }
 

@@ -11,7 +11,7 @@ import ChoiceEditor from "./ChoiceEditor";
 import MediaAssignment from "../media/MediaAssignment";
 import InteractionEditor from "./InteractionEditor";
 import PreviewLaunchButton from "../../preview/components/PreviewLaunchButton";
-
+import MediaDisplaySettings from "../media/MediaDisplaySettings";
 // ==========================================
 // COMPONENT PROPS
 // ==========================================
@@ -303,6 +303,12 @@ export default function SceneProperties({
         gameId={game.id}
         nodeId={scene.id}
         nodeType="scene"
+        media={scene.media}
+      />
+      <MediaDisplaySettings
+        key={`display-${scene.id}-${scene.media?.url ?? "empty"}`}
+        gameId={game.id}
+        sceneId={scene.id}
         media={scene.media}
       />
 

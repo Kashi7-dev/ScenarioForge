@@ -34,6 +34,11 @@ interface PreviewStore {
     options?: PreviewOptions,
   ) => PreviewResult<PreviewSession>;
 
+  openPreviewFromGame: (
+    game: Game,
+    options?: PreviewOptions,
+  ) => PreviewResult<PreviewSession>;
+
   startPreview: (sessionId: string) => void;
 
   restartPreview: (sessionId: string) => void;
@@ -59,14 +64,10 @@ export const usePreviewStore = create<PreviewStore>((set, get) => ({
   issues: [],
 
   // ======================================
-  // OPEN PREVIEW
+  // OPEN PREVIEW FROM SAVED GAME
   // ======================================
 
-  openPreview: (
-    gameId,
-
-    options = DEFAULT_PREVIEW_OPTIONS,
-  ) => {
+  openPreview: (gameId, options = DEFAULT_PREVIEW_OPTIONS) => {
     const game = useGameStore
       .getState()
       .games.find((item) => item.id === gameId);
@@ -75,7 +76,6 @@ export const usePreviewStore = create<PreviewStore>((set, get) => ({
       const issues: PreviewIssue[] = [
         {
           code: "GAME_NOT_FOUND",
-
           message: `Game "${gameId}" was not found.`,
         },
       ];
@@ -88,6 +88,14 @@ export const usePreviewStore = create<PreviewStore>((set, get) => ({
       };
     }
 
+    return get().openPreviewFromGame(game, options);
+  },
+
+  // ======================================
+  // OPEN PREVIEW FROM GAME SNAPSHOT
+  // ======================================
+
+  openPreviewFromGame: (game, options = DEFAULT_PREVIEW_OPTIONS) => {
     const result = createPreviewSession(game, options);
 
     if (!result.success) {
@@ -146,7 +154,6 @@ export const usePreviewStore = create<PreviewStore>((set, get) => ({
 
     set({
       session: restartPreviewSession(session),
-
       issues: [],
     });
   },
@@ -205,7 +212,6 @@ export const usePreviewStore = create<PreviewStore>((set, get) => ({
       const issues: PreviewIssue[] = [
         {
           code: "SESSION_NOT_FOUND",
-
           message: "No preview session is available.",
         },
       ];
@@ -276,6 +282,10 @@ export const usePreviewStore = create<PreviewStore>((set, get) => ({
 
     return isSnapshotStale(session.snapshot, currentGame);
   },
+
+  // ======================================
+  // CLEAR ISSUES
+  // ======================================
 
   clearIssues: () => {
     set({

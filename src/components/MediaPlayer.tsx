@@ -1,20 +1,19 @@
 import { useState, useEffect, useRef } from "react";
-
+import type { CSSProperties } from "react";
+import { useFullscreen } from "../hooks/useFullscreen";
 import { Play } from "lucide-react";
-
+import "../styles/AdaptiveGameStage.css";
 import type { GameMedia } from "../types/game";
 
 import { useVideoPlayer } from "../hooks/useVideoPlayer";
 import { useAutoHideControls } from "../hooks/useAutoHideControls";
 import { useDecisionTrigger } from "../hooks/useDecisionTrigger";
 import { useKeyboardShortcuts } from "../hooks/useKeyboardShortcuts";
-
 import { useTouchGestures } from "../hooks/useTouchGestures";
 
 import type { TapZone } from "../hooks/useTouchGestures";
 
 import VideoControls from "./VideoControls";
-
 import GestureFeedback from "./GestureFeedback";
 
 import type { GestureAction } from "./GestureFeedback";
@@ -98,11 +97,15 @@ function MediaPlayerContent({
 
   const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const readyNotifiedRef = useRef(false);
+
   // ==========================================
   // CUSTOM HOOKS
   // ==========================================
 
   const player = useVideoPlayer();
+
+  const fullscreen = useFullscreen<HTMLDivElement>(player.videoRef);
 
   const autoHide = useAutoHideControls(player.isPlaying, 3000);
 
@@ -119,29 +122,44 @@ function MediaPlayerContent({
 
   const canControlVideo = isVideo && controls && status !== "error";
 
-  const showCenterPlay = canControlVideo && !player.isPlaying && !hasStarted;
+  const showCenterPlay =
+    canControlVideo && status === "ready" && !player.isPlaying && !hasStarted;
 
   const showControls =
     canControlVideo && (autoHide.visible || !player.isPlaying);
 
   // ==========================================
-  // FEEDBACK CLEANUP
+  // MEDIA DISPLAY CONFIGURATION
   // ==========================================
 
-  useEffect(() => {
-    return () => {
-      if (feedbackTimerRef.current !== null) {
-        clearTimeout(feedbackTimerRef.current);
+  const display = media?.display;
 
-        feedbackTimerRef.current = null;
-      }
-    };
-  }, []);
+  const positionX = Math.min(100, Math.max(0, display?.positionX ?? 50));
+
+  const positionY = Math.min(100, Math.max(0, display?.positionY ?? 50));
+
+  const zoom = Math.min(2, Math.max(1, display?.zoom ?? 1));
+
+  const mediaStyle: CSSProperties = {
+    ...(display?.fit ? { objectFit: display.fit } : {}),
+
+    objectPosition: `${positionX}% ${positionY}%`,
+
+    ...(zoom > 1
+      ? {
+          transform: `scale(${zoom})`,
+          transformOrigin: `${positionX}% ${positionY}%`,
+        }
+      : {}),
+  };
+
+  // ==========================================
+  // FEEDBACK CLEANUP
+  // ==========================================
 
   function clearFeedback() {
     if (feedbackTimerRef.current !== null) {
       clearTimeout(feedbackTimerRef.current);
-
       feedbackTimerRef.current = null;
     }
 
@@ -161,10 +179,18 @@ function MediaPlayerContent({
 
     feedbackTimerRef.current = setTimeout(() => {
       setFeedback(null);
-
       feedbackTimerRef.current = null;
     }, 650);
   }
+
+  useEffect(() => {
+    return () => {
+      if (feedbackTimerRef.current !== null) {
+        clearTimeout(feedbackTimerRef.current);
+        feedbackTimerRef.current = null;
+      }
+    };
+  }, []);
 
   // ==========================================
   // KEYBOARD CONTROLS
@@ -174,19 +200,16 @@ function MediaPlayerContent({
     {
       " ": () => {
         void player.togglePlay();
-
         autoHide.showControls();
       },
 
       arrowleft: () => {
         player.skip(-5);
-
         autoHide.showControls();
       },
 
       arrowright: () => {
         player.skip(5);
-
         autoHide.showControls();
       },
 
@@ -204,7 +227,6 @@ function MediaPlayerContent({
 
       m: () => {
         player.toggleMute();
-
         autoHide.showControls();
       },
     },
@@ -219,38 +241,38 @@ function MediaPlayerContent({
   // ==========================================
 
   function handleSingleTap() {
-    if (!canControlVideo) return;
+    if (!canControlVideo || !hasStarted) return;
 
     autoHide.toggleControls();
   }
 
   function handleDoubleTap(zone: TapZone) {
-    if (!canControlVideo) return;
+    if (!canControlVideo || !hasStarted) return;
 
     const video = player.videoRef.current;
 
     if (!video) return;
 
     if (zone === "left") {
-      if (!Number.isFinite(video.duration)) {
-        return;
-      }
+      if (!Number.isFinite(video.duration)) return;
 
       player.skip(-10);
 
       showGestureFeedback("backward", 10);
 
+      autoHide.showControls();
+
       return;
     }
 
     if (zone === "right") {
-      if (!Number.isFinite(video.duration)) {
-        return;
-      }
+      if (!Number.isFinite(video.duration)) return;
 
       player.skip(10);
 
       showGestureFeedback("forward", 10);
+
+      autoHide.showControls();
 
       return;
     }
@@ -263,8 +285,8 @@ function MediaPlayerContent({
 
         showGestureFeedback("pause");
       } else {
-        void player.play().then(() => {
-          if (player.videoRef.current === video && !video.paused) {
+        void player.play().then((success) => {
+          if (success) {
             showGestureFeedback("play");
           }
         });
@@ -287,6 +309,10 @@ function MediaPlayerContent({
   // ==========================================
 
   function handleReady() {
+    if (readyNotifiedRef.current) return;
+
+    readyNotifiedRef.current = true;
+
     setStatus("ready");
 
     player.syncState();
@@ -297,6 +323,8 @@ function MediaPlayerContent({
   function handleError() {
     setStatus("error");
 
+    readyNotifiedRef.current = false;
+
     clearFeedback();
 
     player.resetState(muted);
@@ -306,6 +334,8 @@ function MediaPlayerContent({
 
   function handleRetry() {
     setStatus("loading");
+
+    readyNotifiedRef.current = false;
 
     setHasStarted(false);
 
@@ -345,9 +375,19 @@ function MediaPlayerContent({
   }
 
   function handlePlaying() {
+    setHasStarted(true);
+
     player.setIsBuffering(false);
 
     player.syncState();
+  }
+
+  function handleWaiting() {
+    player.setIsBuffering(true);
+  }
+
+  function handleCanPlay() {
+    player.setIsBuffering(false);
   }
 
   // ==========================================
@@ -362,6 +402,19 @@ function MediaPlayerContent({
     decisionTrigger.checkDecisionPoint(video);
 
     player.syncState();
+  }
+
+  // ==========================================
+  // FIRST PLAYBACK
+  // ==========================================
+
+  async function handleStartPlayback() {
+    const success = await player.play();
+
+    if (success) {
+      setHasStarted(true);
+      autoHide.showControls();
+    }
   }
 
   // ==========================================
@@ -386,7 +439,11 @@ function MediaPlayerContent({
 
   return (
     <div
-      className="media-player"
+      ref={fullscreen.containerRef}
+      className={`media-player ${fullscreen.isExpanded ? "is-expanded" : ""}`}
+      data-media-type={media?.type ?? "empty"}
+      data-fullscreen={fullscreen.isFullscreen}
+      data-immersive={fullscreen.isImmersive}
       data-status={status}
       data-controls-visible={showControls}
       aria-busy={status === "loading" || player.isBuffering}
@@ -410,6 +467,7 @@ function MediaPlayerContent({
           src={media.url}
           alt={alt}
           draggable={false}
+          style={mediaStyle}
           onLoad={handleReady}
           onError={handleError}
         />
@@ -426,6 +484,7 @@ function MediaPlayerContent({
               canControlVideo ? "media-touch-enabled" : ""
             }`}
             src={media.url}
+            style={mediaStyle}
             autoPlay={autoPlay}
             muted={muted}
             loop={loop}
@@ -435,26 +494,25 @@ function MediaPlayerContent({
             onPointerDown={touchGestures.handlePointerDown}
             onPointerCancel={touchGestures.handlePointerCancel}
             onPointerUp={(event) => {
-              if (!canControlVideo) {
-                return;
-              }
+              if (!canControlVideo) return;
 
-              // First playback must happen
-              // directly from user interaction.
+              // First playback must be triggered
+              // directly by the user's interaction.
+
               if (!hasStarted) {
-                void player.play();
-
+                void handleStartPlayback();
                 return;
               }
 
-              // Desktop interaction
+              // Desktop interaction.
+
               if (event.pointerType === "mouse" && event.button === 0) {
                 autoHide.toggleControls();
-
                 return;
               }
 
-              // Mobile interaction
+              // Mobile interaction.
+
               touchGestures.handlePointerUp(event);
             }}
             onLoadedMetadata={player.syncState}
@@ -467,12 +525,10 @@ function MediaPlayerContent({
             onPlay={handlePlay}
             onPause={handlePause}
             onPlaying={handlePlaying}
-            onWaiting={() => {
-              player.setIsBuffering(true);
-            }}
-            onCanPlay={() => {
-              player.setIsBuffering(false);
-            }}
+            onWaiting={handleWaiting}
+            onStalled={handleWaiting}
+            onCanPlay={handleCanPlay}
+            onCanPlayThrough={handleCanPlay}
             onEnded={handleEnded}
             onError={handleError}
           />
@@ -486,7 +542,7 @@ function MediaPlayerContent({
                 className="media-center-play"
                 aria-label="Bắt đầu phát video"
                 onClick={() => {
-                  void player.play();
+                  void handleStartPlayback();
                 }}
               >
                 <Play size={32} fill="currentColor" />
@@ -527,7 +583,11 @@ function MediaPlayerContent({
                 }
               }}
             >
-              <VideoControls player={player} />
+              <VideoControls
+                player={player}
+                isFullscreen={fullscreen.isExpanded}
+                onToggleFullscreen={fullscreen.toggleFullscreen}
+              />
             </div>
           )}
         </>
@@ -535,7 +595,7 @@ function MediaPlayerContent({
 
       {/* LOADING STATE */}
 
-      {status === "loading" && !showCenterPlay && (
+      {status === "loading" && (
         <div className="media-loading" role="status">
           <div className="media-spinner" />
 

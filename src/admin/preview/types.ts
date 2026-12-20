@@ -71,3 +71,62 @@ export type PreviewResult<T> =
       success: false;
       issues: PreviewIssue[];
     };
+// ========================================
+// DEVICE SIMULATOR
+// ========================================
+
+export type SimulatorDevice = "mobile" | "mobile-large" | "tablet" | "desktop";
+
+export type SimulatorOrientation = "portrait" | "landscape";
+
+export interface SimulatorDeviceConfig {
+  id: SimulatorDevice;
+  name: string;
+  width: number;
+  height: number;
+}
+
+export interface SimulatorViewport {
+  device: SimulatorDevice;
+  orientation: SimulatorOrientation;
+  width: number;
+  height: number;
+}
+
+// ========================================
+// SIMULATOR MESSAGE PROTOCOL
+// ========================================
+
+export type SimulatorMessageType =
+  | "SIMULATOR_READY"
+  | "SIMULATOR_GAME_UPDATE"
+  | "SIMULATOR_GAME_RECEIVED"
+  | "SIMULATOR_ERROR";
+
+export interface SimulatorReadyMessage {
+  type: "SIMULATOR_READY";
+  gameId: string;
+}
+
+export interface SimulatorGameUpdateMessage {
+  type: "SIMULATOR_GAME_UPDATE";
+  gameId: string;
+  game: Game;
+}
+
+export interface SimulatorGameReceivedMessage {
+  type: "SIMULATOR_GAME_RECEIVED";
+  gameId: string;
+}
+
+export interface SimulatorErrorMessage {
+  type: "SIMULATOR_ERROR";
+  gameId: string;
+  message: string;
+}
+
+export type SimulatorMessage =
+  | SimulatorReadyMessage
+  | SimulatorGameUpdateMessage
+  | SimulatorGameReceivedMessage
+  | SimulatorErrorMessage;

@@ -1,0 +1,75 @@
+.sf-responsive-inspector {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    padding: 10px 16px;
+
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.sf-responsive-inspector-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sf-responsive-label {
+    color: #94a3b8;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.sf-responsive-current {
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.sf-responsive-dimensions {
+    display: flex;
+    gap: 5px;
+
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sf-responsive-breakpoint-track {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.sf-breakpoint-item {
+    padding: 5px 9px;
+
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.sf-breakpoint-item.active {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #2563eb;
+}
+
+@media (max-width: 700px) {
+    .sf-responsive-inspector {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .sf-responsive-breakpoint-track {
+        width: 100%;
+        margin-left: 0;
+        overflow-x: auto;
+    }
+}

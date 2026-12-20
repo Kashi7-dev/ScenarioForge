@@ -35,6 +35,13 @@ function validateSnapshot(snapshot: any): string | null {
   ) {
     return "Game ID and title are required.";
   }
+  if (
+    snapshot.displayMode !== undefined &&
+    snapshot.displayMode !== "portrait" &&
+    snapshot.displayMode !== "landscape"
+  ) {
+    return "Invalid game display mode.";
+  }
 
   if (
     !Array.isArray(snapshot.scenes) ||
@@ -100,6 +107,51 @@ function validateSnapshot(snapshot: any): string | null {
         media?.mediaId ?? "unknown"
       }).`;
     }
+
+    const displayError = validateMediaDisplay(media);
+
+    if (displayError) {
+      return displayError;
+    }
+  }
+  return null;
+}
+function validateMediaDisplay(media: any): string | null {
+  if (!media?.display) return null;
+
+  const display = media.display;
+
+  if (
+    display.fit !== undefined &&
+    display.fit !== "cover" &&
+    display.fit !== "contain"
+  ) {
+    return "Invalid media fit mode.";
+  }
+
+  if (
+    display.positionX !== undefined &&
+    (!Number.isFinite(display.positionX) ||
+      display.positionX < 0 ||
+      display.positionX > 100)
+  ) {
+    return "Invalid media horizontal position.";
+  }
+
+  if (
+    display.positionY !== undefined &&
+    (!Number.isFinite(display.positionY) ||
+      display.positionY < 0 ||
+      display.positionY > 100)
+  ) {
+    return "Invalid media vertical position.";
+  }
+
+  if (
+    display.zoom !== undefined &&
+    (!Number.isFinite(display.zoom) || display.zoom < 1 || display.zoom > 2)
+  ) {
+    return "Invalid media zoom value.";
   }
 
   return null;

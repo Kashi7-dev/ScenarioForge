@@ -710,3 +710,21 @@
         transition: none;
     }
 }
+/* ========================================
+   DEVICE SIMULATOR TRIGGER
+======================================== */
+
+.sf-device-simulator-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .sf-device-simulator-trigger {
+        font-size: 12px;
+    }
+}

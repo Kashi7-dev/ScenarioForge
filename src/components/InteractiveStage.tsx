@@ -6,7 +6,7 @@ import { resolveInteraction } from "../utils/resolveInteraction";
 import MediaPlayer from "./MediaPlayer";
 import DialogueBox from "./DialogueBox";
 import { useSceneFocus } from "../hooks/useSceneFocus";
-
+import { getAvailableChoices } from "../utils/choiceConditions";
 interface InteractiveStageProps {
   scene: GameScene;
   stats: GameStats;
@@ -33,6 +33,7 @@ export default function InteractiveStage({
 
   // Resolve interaction configuration
   const interaction = resolveInteraction(scene);
+  const availableChoices = getAvailableChoices(scene.choices, stats);
 
   const mustWait = interaction.trigger !== "immediate";
 
@@ -74,7 +75,7 @@ export default function InteractiveStage({
   // ==========================================
 
   const choiceShortcuts = Object.fromEntries(
-    scene.choices.slice(0, 26).map((choice, index) => [
+    availableChoices.slice(0, 26).map((choice, index) => [
       String.fromCharCode(97 + index),
 
       () => {
@@ -107,6 +108,7 @@ export default function InteractiveStage({
     <section
       className="cinema-stage"
       data-phase={isWatching ? "watching" : "decision"}
+      data-scene-id={scene.id}
     >
       {/* Media Player */}
       <div className="cinema-media">
@@ -228,28 +230,35 @@ export default function InteractiveStage({
           />
 
           {/* Choices */}
+          {/* Choices */}
           <div className="cinema-choices">
-            {scene.choices.map((choice, index) => (
-              <button
-                type="button"
-                key={choice.id}
-                className="cinema-choice"
-                aria-label={`Phương án ${String.fromCharCode(
-                  65 + index,
-                )}: ${choice.text}`}
-                onClick={() => handleChoice(choice.id)}
-              >
-                <span className="cinema-choice-letter" aria-hidden="true">
-                  {String.fromCharCode(65 + index)}
-                </span>
+            {availableChoices.length > 0 ? (
+              availableChoices.map((choice, index) => (
+                <button
+                  type="button"
+                  key={choice.id}
+                  className="cinema-choice"
+                  aria-label={`Phương án ${String.fromCharCode(
+                    65 + index,
+                  )}: ${choice.text}`}
+                  onClick={() => handleChoice(choice.id)}
+                >
+                  <span className="cinema-choice-letter" aria-hidden="true">
+                    {String.fromCharCode(65 + index)}
+                  </span>
 
-                <span className="cinema-choice-text">{choice.text}</span>
+                  <span className="cinema-choice-text">{choice.text}</span>
 
-                <span className="cinema-choice-arrow" aria-hidden="true">
-                  →
-                </span>
-              </button>
-            ))}
+                  <span className="cinema-choice-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </button>
+              ))
+            ) : (
+              <p className="cinema-no-choices" role="status">
+                Hiện tại không có phương án phù hợp.
+              </p>
+            )}
           </div>
         </div>
       )}

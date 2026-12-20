@@ -20,6 +20,7 @@
             rgba(2, 6, 23, 0.98));
 
     color: #f8fafc;
+    box-sizing: border-box;
 }
 
 .video-controls-row {
@@ -27,22 +28,26 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    min-width: 0;
 }
 
 .video-controls-group {
     display: flex;
     align-items: center;
     gap: 8px;
+    min-width: 0;
 }
 
-/* Buttons */
+/* ==========================
+   BUTTONS
+   ========================== */
 
 .video-control-button {
     display: grid;
     place-items: center;
 
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
 
     padding: 0;
@@ -54,21 +59,25 @@
 
     cursor: pointer;
     transition: background 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .video-control-button:hover {
     background: rgba(255, 255, 255, 0.12);
 }
 
-.video-control-button:focus-visible,
-.video-speed:focus-visible,
-.video-progress:focus-visible,
-.video-volume:focus-visible {
-    outline: 2px solid #93c5fd;
-    outline-offset: 3px;
+.video-control-button:active {
+    background: rgba(255, 255, 255, 0.2);
 }
 
-/* Progress bar */
+.video-control-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ==========================
+   PROGRESS BAR
+   ========================== */
 
 .video-progress,
 .video-volume {
@@ -85,6 +94,7 @@
 .video-progress {
     width: 100%;
     margin: 6px 0;
+    min-width: 0;
 }
 
 .video-volume {
@@ -92,41 +102,51 @@
     background: #334155;
 }
 
+/* WebKit thumb */
+
 .video-progress::-webkit-slider-thumb,
 .video-volume::-webkit-slider-thumb {
     appearance: none;
     -webkit-appearance: none;
 
-    width: 13px;
-    height: 13px;
-
-    border-radius: 50%;
-    background: #60a5fa;
-}
-
-.video-progress::-moz-range-thumb,
-.video-volume::-moz-range-thumb {
-    width: 13px;
-    height: 13px;
+    width: 14px;
+    height: 14px;
 
     border: none;
     border-radius: 50%;
-
     background: #60a5fa;
 }
 
-/* Time */
+/* Firefox thumb */
+
+.video-progress::-moz-range-thumb,
+.video-volume::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+
+    border: none;
+    border-radius: 50%;
+    background: #60a5fa;
+}
+
+/* ==========================
+   TIME
+   ========================== */
 
 .video-time {
     color: #cbd5e1;
     font-size: 12px;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
-/* Playback speed */
+/* ==========================
+   PLAYBACK SPEED
+   ========================== */
 
 .video-speed {
+    min-height: 36px;
     padding: 7px 8px;
 
     border: 1px solid #334155;
@@ -139,11 +159,32 @@
     cursor: pointer;
 }
 
-/* Mobile */
+.video-speed:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ==========================
+   ACCESSIBILITY
+   ========================== */
+
+.video-control-button:focus-visible,
+.video-speed:focus-visible,
+.video-progress:focus-visible,
+.video-volume:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* ==========================
+   MOBILE
+   ========================== */
 
 @media (max-width: 700px) {
     .video-controls {
-        padding: 16px 10px 8px;
+        padding:
+            16px max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+
         gap: 6px;
     }
 
@@ -159,8 +200,11 @@
     .video-control-button {
         width: 44px;
         height: 44px;
+        min-width: 44px;
+        min-height: 44px;
     }
 
+    /* Keep mobile controls compact */
     .video-volume,
     .video-skip {
         display: none;
@@ -171,14 +215,92 @@
     }
 
     .video-speed {
-        min-height: 36px;
+        min-height: 44px;
+        padding: 8px;
     }
 
     .video-progress {
         height: 7px;
-        margin: 10px 0;
+        min-height: 28px;
+        margin: 5px 0;
+
+        touch-action: pan-y;
     }
 }
+
+/* ==========================
+   SMALL MOBILE
+   ========================== */
+
+@media (max-width: 380px) {
+    .video-controls {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .video-control-button {
+        width: 40px;
+        min-width: 40px;
+    }
+
+    .video-controls-group {
+        gap: 2px;
+    }
+
+    .video-time {
+        font-size: 10px;
+    }
+
+    .video-speed {
+        padding: 6px;
+        font-size: 11px;
+    }
+}
+
+/* ==========================
+   LANDSCAPE MOBILE
+   ========================== */
+
+@media (max-width: 900px) and (orientation: landscape) {
+    .video-controls {
+        padding:
+            8px max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+
+        gap: 4px;
+    }
+
+    .video-controls-row {
+        gap: 6px;
+    }
+
+    .video-control-button {
+        width: 40px;
+        height: 40px;
+    }
+
+    .video-progress {
+        margin: 3px 0;
+    }
+}
+
+/* ==========================
+   TOUCH DEVICES
+   ========================== */
+
+@media (pointer: coarse) {
+    .video-control-button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .video-progress {
+        touch-action: pan-y;
+    }
+}
+
+/* ==========================
+   REDUCED MOTION
+   ========================== */
 
 @media (prefers-reduced-motion: reduce) {
     .video-control-button {

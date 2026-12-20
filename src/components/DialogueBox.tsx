@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { ChevronDown, MessageSquareText } from "lucide-react";
 
 import "../styles/DialogueBox.css";
 
@@ -22,7 +23,7 @@ export default function DialogueBox({
   }
 
   return (
-    <div
+    <section
       className={`dialogue-box ${expanded ? "is-expanded" : "is-collapsed"}`}
     >
       <button
@@ -32,39 +33,31 @@ export default function DialogueBox({
         aria-expanded={expanded}
         aria-controls={descriptionId}
       >
+        <span className="dialogue-icon" aria-hidden="true">
+          <MessageSquareText size={18} />
+        </span>
+
         <span className="dialogue-heading">
           <span className="dialogue-label">TÌNH HUỐNG · {sceneId}</span>
 
           <span className="dialogue-title">{title}</span>
         </span>
 
-        <span className="dialogue-toggle">
-          <span className="dialogue-toggle-label">
-            {expanded ? "Thu gọn" : "Mở rộng"}
-          </span>
-
-          <svg
-            className="dialogue-chevron"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
+        <span className="dialogue-toggle" aria-hidden="true">
+          <ChevronDown className="dialogue-chevron" size={20} />
         </span>
       </button>
 
-      <div id={descriptionId} className="dialogue-body" aria-hidden={!expanded}>
+      <div
+        id={descriptionId}
+        className="dialogue-body"
+        aria-hidden={!expanded}
+        inert={!expanded}
+      >
         <div className="dialogue-body-inner">
           <p>{description}</p>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

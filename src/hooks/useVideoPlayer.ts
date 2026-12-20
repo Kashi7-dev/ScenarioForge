@@ -19,7 +19,8 @@ export function useVideoPlayer() {
     if (!video) return;
 
     setIsPlaying(!video.paused && !video.ended);
-    setCurrentTime(video.currentTime);
+
+    setCurrentTime(Number.isFinite(video.currentTime) ? video.currentTime : 0);
 
     setDuration(Number.isFinite(video.duration) ? video.duration : 0);
 
@@ -28,20 +29,31 @@ export function useVideoPlayer() {
     setPlaybackRate(video.playbackRate);
   }
 
-  async function play() {
+  // ==========================================
+  // PLAYBACK
+  // ==========================================
+
+  async function play(): Promise<boolean> {
     const video = videoRef.current;
 
-    if (!video) return;
+    if (!video) return false;
 
     try {
       await video.play();
+
+      syncState();
+
+      return true;
     } catch {
       syncState();
+
+      return false;
     }
   }
 
   function pause() {
     videoRef.current?.pause();
+    syncState();
   }
 
   async function togglePlay() {
@@ -55,6 +67,10 @@ export function useVideoPlayer() {
       pause();
     }
   }
+
+  // ==========================================
+  // SEEK
+  // ==========================================
 
   function seek(time: number) {
     const video = videoRef.current;
@@ -71,19 +87,24 @@ export function useVideoPlayer() {
   function skip(seconds: number) {
     const video = videoRef.current;
 
-    if (!video) return;
+    if (!video || !Number.isFinite(seconds)) return;
 
     seek(video.currentTime + seconds);
   }
+
+  // ==========================================
+  // VOLUME
+  // ==========================================
 
   function changeVolume(value: number) {
     const video = videoRef.current;
 
     if (!video || !Number.isFinite(value)) return;
 
-    video.volume = Math.max(0, Math.min(1, value));
+    const nextVolume = Math.max(0, Math.min(1, value));
 
-    video.muted = video.volume === 0;
+    video.volume = nextVolume;
+    video.muted = nextVolume === 0;
 
     syncState();
   }
@@ -103,6 +124,10 @@ export function useVideoPlayer() {
     syncState();
   }
 
+  // ==========================================
+  // PLAYBACK RATE
+  // ==========================================
+
   function changePlaybackRate(rate: number) {
     const video = videoRef.current;
 
@@ -115,13 +140,20 @@ export function useVideoPlayer() {
     syncState();
   }
 
+  // ==========================================
+  // RESET
+  // ==========================================
+
   function resetState(muted = true) {
     setIsPlaying(false);
     setIsBuffering(false);
+
     setCurrentTime(0);
     setDuration(0);
+
     setVolume(1);
     setIsMuted(muted);
+
     setPlaybackRate(1);
   }
 
@@ -130,8 +162,10 @@ export function useVideoPlayer() {
 
     isPlaying,
     isBuffering,
+
     currentTime,
     duration,
+
     volume,
     isMuted,
     playbackRate,
@@ -139,8 +173,10 @@ export function useVideoPlayer() {
     play,
     pause,
     togglePlay,
+
     seek,
     skip,
+
     changeVolume,
     toggleMute,
     changePlaybackRate,

@@ -1,15 +1,28 @@
 import { useState, useEffect, useRef } from "react";
+import "../styles/AdaptiveGameStage.css";
 import "../styles/MediaPlayer.css";
+import "../styles/PlayerDisplayMode.css";
+
 import { GameEngine } from "../engine/GameEngine";
+
 import type { Game } from "../types/game";
+
 import { useMediaPreload } from "../hooks/useMediaPreload";
+
 import { useFullscreen } from "../hooks/useFullscreen";
+
 import { useKeyboardShortcuts } from "../hooks/useKeyboardShortcuts";
+
 import InteractiveStage from "./InteractiveStage";
+
 import ResultScreen from "./ResultScreen";
+
 import FullscreenButton from "./FullscreenButton";
+
 import KeyboardHints from "./KeyboardHints";
+
 import SceneAnnouncer from "./SceneAnnouncer";
+
 import type { RuntimeStateInput } from "../admin/preview/debug/types";
 
 interface GamePlayerProps {
@@ -31,6 +44,24 @@ export default function GamePlayer({
   const [engine] = useState(() => new GameEngine(game));
 
   const [state, setState] = useState(() => engine.getState());
+
+  const finishedNotifiedRef = useRef(false);
+
+  const [error, setError] = useState<string | null>(null);
+
+  const [sessionId, setSessionId] = useState(0);
+
+  const displayMode = game.displayMode ?? "landscape";
+
+  const isPortrait = displayMode === "portrait";
+
+  const { containerRef, isExpanded, isImmersive, toggleFullscreen } =
+    useFullscreen<HTMLDivElement>();
+
+  // ========================================
+  // STATE CHANGE NOTIFICATION
+  // ========================================
+
   useEffect(() => {
     if (!onStateChange) {
       return;
@@ -38,15 +69,15 @@ export default function GamePlayer({
 
     onStateChange({
       currentNodeId: state.currentNodeId,
-
       stats: state.stats,
-
       history: state.history,
-
       isFinished: state.isFinished,
     });
   }, [state, onStateChange]);
-  const finishedNotifiedRef = useRef(false);
+
+  // ========================================
+  // FINISH NOTIFICATION
+  // ========================================
 
   useEffect(() => {
     if (!state.isFinished) {
@@ -63,12 +94,10 @@ export default function GamePlayer({
     onFinished?.();
   }, [state.isFinished, onFinished]);
 
-  const [error, setError] = useState<string | null>(null);
+  // ========================================
+  // KEYBOARD SHORTCUTS
+  // ========================================
 
-  const [sessionId, setSessionId] = useState(0);
-
-  const { containerRef, isExpanded, isImmersive, toggleFullscreen } =
-    useFullscreen<HTMLDivElement>();
   useKeyboardShortcuts(
     {
       f: () => {
@@ -81,10 +110,16 @@ export default function GamePlayer({
     },
   );
 
+  // ========================================
+  // GAME ACTIONS
+  // ========================================
+
   function handleChoose(choiceId: string) {
     try {
       engine.choose(choiceId);
+
       setState(engine.getState());
+
       setError(null);
     } catch (err) {
       setError(
@@ -98,62 +133,98 @@ export default function GamePlayer({
       onRestart();
       return;
     }
+
     engine.restart();
+
     setState(engine.getState());
+
     setSessionId((previous) => previous + 1);
+
     setError(null);
   }
 
+  // ========================================
+  // CURRENT GAME NODE
+  // ========================================
+
   const scene = engine.getCurrentScene();
+
   const ending = engine.getCurrentEnding();
+
   useMediaPreload(game, scene);
+
   const announcement = ending
     ? `Trò chơi kết thúc. Kết quả: ${ending.title}.`
     : scene
       ? `Tình huống mới: ${scene.title}.`
       : "";
 
+  // ========================================
+  // ROOT CLASS
+  // ========================================
+
+  const rootClassName = [
+    "cinema-app",
+    isPortrait ? "player-mode-portrait" : "player-mode-landscape",
+  ].join(" ");
+
+  // ========================================
+  // RENDER
+  // ========================================
+
   return (
-    <main className="cinema-app">
+    <main className={rootClassName}>
       <SceneAnnouncer message={announcement} />
 
-      {/* Header */}
+      {/* HEADER */}
+
       <header className="cinema-header">
         <div className="cinema-brand">
           <div className="cinema-logo">S</div>
 
           <div>
             <strong>SCENARIOFORGE</strong>
+
             <span>INTERACTIVE EXPERIENCE</span>
           </div>
         </div>
 
-        <button className="cinema-restart-top" onClick={handleRestart}>
+        <button
+          type="button"
+          className="cinema-restart-top"
+          onClick={handleRestart}
+        >
           ↻ Chơi lại
         </button>
       </header>
 
-      {/* Game title */}
+      {/* GAME TITLE */}
+
       <div className="cinema-game-title">
         <h1>{game.title}</h1>
+
         <p>{game.description}</p>
       </div>
 
-      {/* Fullscreen container */}
+      {/* PLAYER FRAME */}
+
       <div
         ref={containerRef}
         className={[
           "player-container",
+          isPortrait ? "player-frame-portrait" : "player-frame-landscape",
           isExpanded ? "is-expanded" : "",
           isImmersive ? "is-immersive" : "",
         ]
           .filter(Boolean)
           .join(" ")}
       >
-        {/* Player toolbar */}
+        {/* TOOLBAR */}
+
         <div className="player-toolbar">
           <div className="player-toolbar-title">
             <span className="player-status-dot" />
+
             <span>{game.title}</span>
           </div>
 
@@ -174,8 +245,11 @@ export default function GamePlayer({
             />
           </div>
         </div>
+
         <KeyboardHints />
-        {/* Game content */}
+
+        {/* GAME CONTENT */}
+
         <div className="player-content">
           {state.isFinished && ending ? (
             <ResultScreen
@@ -205,9 +279,11 @@ export default function GamePlayer({
         </div>
       </div>
 
-      {/* Footer */}
+      {/* FOOTER */}
+
       <footer className="cinema-footer">
         <span>YOUR CHOICES SHAPE THE STORY</span>
+
         <span>POWERED BY SCENARIOFORGE</span>
       </footer>
     </main>

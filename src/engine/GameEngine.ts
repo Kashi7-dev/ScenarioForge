@@ -1,6 +1,11 @@
 import type { Game, GameScene, GameEnding, GameStats } from "../types/game";
 
-// Trạng thái của một lượt chơi
+import { isChoiceAvailable } from "../utils/choiceConditions";
+
+// ==========================================
+// GAME STATE
+// ==========================================
+
 export interface GameState {
   currentNodeId: string;
   stats: GameStats;
@@ -8,20 +13,37 @@ export interface GameState {
   isFinished: boolean;
 }
 
+// ==========================================
+// GAME ENGINE
+// ==========================================
+
 export class GameEngine {
   private game: Game;
+
   private state: GameState;
 
   constructor(game: Game) {
     this.game = game;
+
     this.state = this.createInitialState();
   }
 
-  // Tạo trạng thái ban đầu
+  // ==========================================
+  // INITIAL STATE
+  // ==========================================
+
   private createInitialState(): GameState {
     const initialStats: GameStats = {};
 
+    const statIds = new Set<string>();
+
     for (const stat of this.game.stats) {
+      if (statIds.has(stat.id)) {
+        throw new Error(`Duplicate stat ID: ${stat.id}`);
+      }
+
+      statIds.add(stat.id);
+
       if (
         !Number.isFinite(stat.initialValue) ||
         !Number.isFinite(stat.min) ||
@@ -46,36 +68,69 @@ export class GameEngine {
 
     return {
       currentNodeId: this.game.startSceneId,
+
       stats: initialStats,
+
       history: [],
+
       isFinished: false,
     };
   }
 
-  // Lấy bản sao trạng thái hiện tại
+  // ==========================================
+  // GET STATE
+  // ==========================================
+
   getState(): GameState {
     return {
       ...this.state,
+
       stats: { ...this.state.stats },
+
       history: [...this.state.history],
     };
   }
 
-  // Lấy tình huống hiện tại
+  // ==========================================
+  // GET CURRENT SCENE
+  // ==========================================
+
   getCurrentScene(): GameScene | undefined {
     return this.game.scenes.find(
       (scene) => scene.id === this.state.currentNodeId,
     );
   }
 
-  // Lấy kết thúc hiện tại
+  // ==========================================
+  // GET CURRENT ENDING
+  // ==========================================
+
   getCurrentEnding(): GameEnding | undefined {
     return this.game.endings.find(
       (ending) => ending.id === this.state.currentNodeId,
     );
   }
 
-  // Người chơi đưa ra lựa chọn
+  // ==========================================
+  // GET AVAILABLE CHOICES
+  // ==========================================
+
+  getAvailableChoices() {
+    const scene = this.getCurrentScene();
+
+    if (!scene || this.state.isFinished) {
+      return [];
+    }
+
+    return scene.choices.filter((choice) =>
+      isChoiceAvailable(choice, this.state.stats),
+    );
+  }
+
+  // ==========================================
+  // CHOOSE
+  // ==========================================
+
   choose(choiceId: string): void {
     if (this.state.isFinished) {
       throw new Error("Game has already finished.");
@@ -93,7 +148,15 @@ export class GameEngine {
       throw new Error("Invalid choice.");
     }
 
-    // Kiểm tra đích đến trước khi thay đổi trạng thái
+    // Validate conditions again inside the engine.
+    if (!isChoiceAvailable(choice, this.state.stats)) {
+      throw new Error("Choice conditions are not satisfied.");
+    }
+
+    // ========================================
+    // VALIDATE DESTINATION
+    // ========================================
+
     const nextScene = this.game.scenes.find(
       (item) => item.id === choice.nextSceneId,
     );
@@ -106,12 +169,15 @@ export class GameEngine {
       throw new Error("Next node not found.");
     }
 
-    // Tính toán Stats trên bản sao để tránh cập nhật một phần
+    // ========================================
+    // CALCULATE STATS
+    // ========================================
+
     const nextStats: GameStats = {
       ...this.state.stats,
     };
 
-    for (const [statId, effect] of Object.entries(choice.effects)) {
+    for (const [statId, effect] of Object.entries(choice.effects ?? {})) {
       const definition = this.game.stats.find((stat) => stat.id === statId);
 
       if (!definition) {
@@ -128,37 +194,37 @@ export class GameEngine {
         throw new Error(`Invalid current stat value: ${statId}`);
       }
 
-      if (
-        !Number.isFinite(definition.min) ||
-        !Number.isFinite(definition.max) ||
-        definition.min > definition.max
-      ) {
-        throw new Error(`Invalid stat range: ${statId}`);
-      }
-
-      const updatedValue = Math.max(
-        definition.min,
-        Math.min(definition.max, currentValue + effect),
-      );
+      const updatedValue = currentValue + effect;
 
       if (!Number.isFinite(updatedValue)) {
         throw new Error(`Stat calculation failed: ${statId}`);
       }
 
-      nextStats[statId] = updatedValue;
+      nextStats[statId] = Math.max(
+        definition.min,
+        Math.min(definition.max, updatedValue),
+      );
     }
 
-    // Chỉ cập nhật trạng thái sau khi tất cả kiểm tra thành công
+    // ========================================
+    // COMMIT STATE
+    // ========================================
+
     this.state = {
-      ...this.state,
-      stats: nextStats,
-      history: [...this.state.history, choiceId],
       currentNodeId: choice.nextSceneId,
+
+      stats: nextStats,
+
+      history: [...this.state.history, choiceId],
+
       isFinished: Boolean(nextEnding),
     };
   }
 
-  // Khởi động lại trò chơi
+  // ==========================================
+  // RESTART
+  // ==========================================
+
   restart(): void {
     this.state = this.createInitialState();
   }

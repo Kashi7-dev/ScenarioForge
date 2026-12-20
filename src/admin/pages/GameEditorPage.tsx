@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import "../styles/DisplaySettings.css";
 import {
   ArrowLeft,
   Layers,
@@ -9,6 +9,9 @@ import {
   Gamepad2,
   Plus,
   ShieldCheck,
+  Smartphone,
+  Monitor,
+  Check,
 } from "lucide-react";
 
 import { Link, useParams } from "react-router-dom";
@@ -46,6 +49,7 @@ import PreviewLaunchButton from "../preview/components/PreviewLaunchButton";
 import "../styles/GameManagement.css";
 
 import "../styles/GameEditor.css";
+import DeviceSimulator from "../preview/components/DeviceSimulator";
 
 interface GameEditorWorkspaceProps {
   game: Game;
@@ -65,13 +69,13 @@ function GameEditorWorkspace({ game }: GameEditorWorkspaceProps) {
   const duplicateScene = useGameStore((state) => state.duplicateScene);
 
   const setStartScene = useGameStore((state) => state.setStartScene);
-
+  const setGameDisplayMode = useGameStore((state) => state.setGameDisplayMode);
   // =====================================
   // LOCAL STATE
   // =====================================
 
   const [activeTab, setActiveTab] = useState<EditorTab>("scenes");
-
+  const [isDeviceSimulatorOpen, setIsDeviceSimulatorOpen] = useState(false);
   const [selectedSceneId, setSelectedSceneId] = useState<string | null>(
     game.startSceneId || game.scenes[0]?.id || null,
   );
@@ -219,6 +223,16 @@ function GameEditorWorkspace({ game }: GameEditorWorkspaceProps) {
 
           <ExportGameButton game={game} />
 
+          <button
+            type="button"
+            className="admin-button admin-button-primary sf-device-simulator-trigger"
+            onClick={() => setIsDeviceSimulatorOpen(true)}
+            title="Preview your game on different devices"
+          >
+            <Smartphone size={17} />
+            Device Simulator
+          </button>
+
           <PreviewLaunchButton
             gameId={game.id}
             mode="draft"
@@ -311,7 +325,126 @@ function GameEditorWorkspace({ game }: GameEditorWorkspaceProps) {
           Validation
         </button>
       </nav>
+      {/* =====================================
+    PLAYER DISPLAY SETTINGS
+===================================== */}
 
+      <section className="display-settings-card">
+        <div className="display-settings-heading">
+          <div>
+            <span className="admin-eyebrow">PLAYER CONFIGURATION</span>
+
+            <h2>Player Display Mode</h2>
+
+            <p>Choose how players will experience your interactive game.</p>
+          </div>
+
+          <div className="display-settings-icon">
+            <Smartphone size={25} />
+          </div>
+        </div>
+
+        <div className="display-mode-options">
+          {/* PORTRAIT */}
+
+          <button
+            type="button"
+            className={`display-mode-option ${
+              (game.displayMode ?? "landscape") === "portrait"
+                ? "is-selected"
+                : ""
+            }`}
+            aria-pressed={(game.displayMode ?? "landscape") === "portrait"}
+            onClick={() => setGameDisplayMode(game.id, "portrait")}
+          >
+            <div className="display-mode-preview portrait-preview">
+              <div className="portrait-preview-screen">
+                <div className="preview-video-area" />
+
+                <div className="preview-choice-area">
+                  <span />
+                  <span />
+                </div>
+              </div>
+            </div>
+
+            <div className="display-mode-info">
+              <div>
+                <Smartphone size={19} />
+
+                <strong>Portrait</strong>
+              </div>
+
+              <span>9:16 · TikTok Style</span>
+
+              <small>
+                Mobile-first vertical experience. Also works on desktop.
+              </small>
+            </div>
+
+            {(game.displayMode ?? "landscape") === "portrait" && (
+              <span className="display-mode-check">
+                <Check size={16} />
+              </span>
+            )}
+          </button>
+
+          {/* LANDSCAPE */}
+
+          <button
+            type="button"
+            className={`display-mode-option ${
+              (game.displayMode ?? "landscape") === "landscape"
+                ? "is-selected"
+                : ""
+            }`}
+            aria-pressed={(game.displayMode ?? "landscape") === "landscape"}
+            onClick={() => setGameDisplayMode(game.id, "landscape")}
+          >
+            <div className="display-mode-preview landscape-preview">
+              <div className="landscape-preview-screen">
+                <div className="landscape-preview-media" />
+
+                <div className="landscape-preview-content">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              </div>
+            </div>
+
+            <div className="display-mode-info">
+              <div>
+                <Monitor size={19} />
+
+                <strong>Landscape</strong>
+              </div>
+
+              <span>16:9 · Desktop Style</span>
+
+              <small>
+                Wide-screen experience optimized for desktop and laptop
+                browsers.
+              </small>
+            </div>
+
+            {(game.displayMode ?? "landscape") === "landscape" && (
+              <span className="display-mode-check">
+                <Check size={16} />
+              </span>
+            )}
+          </button>
+        </div>
+
+        <div className="display-settings-notice">
+          <ShieldCheck size={17} />
+
+          <span>
+            This setting is saved with your game. Published players will
+            automatically use the selected display mode.
+          </span>
+        </div>
+      </section>
       {/* =====================================
           SCENE MANAGEMENT
       ===================================== */}
@@ -431,6 +564,16 @@ function GameEditorWorkspace({ game }: GameEditorWorkspaceProps) {
           }
           onConfirm={handleDeleteScene}
           onCancel={() => setDeleteSceneId(null)}
+        />
+      )}
+      {/* =====================================
+    DEVICE SIMULATOR
+===================================== */}
+
+      {isDeviceSimulatorOpen && (
+        <DeviceSimulator
+          game={game}
+          onClose={() => setIsDeviceSimulatorOpen(false)}
         />
       )}
     </div>

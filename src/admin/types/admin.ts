@@ -1,4 +1,4 @@
-import type { GameStats } from "../../types/game";
+import type { GameStats, ChoiceCondition } from "../../types/game";
 
 export interface GameFormData {
   title: string;
@@ -14,17 +14,21 @@ export interface SceneFormData {
 
 export type EditorTab = "scenes" | "endings" | "stats" | "media" | "validation";
 
+// =====================================
 // CHOICE MANAGEMENT
+// =====================================
 
 export interface ChoiceFormData {
   text: string;
   nextSceneId: string;
   effects: GameStats;
+  conditions?: ChoiceCondition[];
 }
 
 export type ChoiceFormMode = "create" | "edit";
 
 export type ChoiceMoveDirection = "up" | "down";
+
 // =====================================
 // ENDING MANAGEMENT
 // =====================================
@@ -39,6 +43,7 @@ export interface EndingFormData {
 }
 
 export type EndingFormMode = "create" | "edit";
+
 // =====================================
 // STATS MANAGEMENT
 // =====================================

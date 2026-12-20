@@ -367,3 +367,89 @@
         min-height: 44px;
     }
 }
+/* ========================================
+   CONDITIONAL CHOICES
+======================================== */
+
+.choice-conditions-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+.choice-conditions-summary {
+    padding: 11px 14px;
+    border-radius: 8px;
+    background: var(--surface-secondary, #f3f4f6);
+    color: var(--text-secondary, #64748b);
+    font-size: 13px;
+}
+
+.choice-conditions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.choice-condition-row {
+    padding: 15px;
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 10px;
+    background: var(--surface-primary, #ffffff);
+}
+
+.choice-condition-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.choice-condition-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #dc2626;
+    cursor: pointer;
+}
+
+.choice-condition-remove:hover {
+    background: #fee2e2;
+}
+
+.choice-condition-fields {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 0.8fr;
+    gap: 12px;
+}
+
+.choice-condition-fields .admin-form-field {
+    min-width: 0;
+}
+
+.choice-condition-fields select,
+.choice-condition-fields input {
+    width: 100%;
+    min-width: 0;
+}
+
+.choice-add-condition {
+    align-self: flex-start;
+    gap: 7px;
+}
+
+@media (max-width: 640px) {
+    .choice-condition-fields {
+        grid-template-columns: 1fr;
+    }
+}

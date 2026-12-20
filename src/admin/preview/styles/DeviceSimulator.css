@@ -1,0 +1,266 @@
+.sf-device-simulator-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background: rgba(15, 23, 42, 0.68);
+    backdrop-filter: blur(5px);
+}
+
+.sf-device-simulator {
+    width: min(1600px, 96vw);
+    height: min(1100px, 94vh);
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+}
+
+.sf-device-simulator-header {
+    min-height: 68px;
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+
+.sf-device-simulator-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sf-device-simulator-icon {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eff6ff;
+    border-radius: 9px;
+
+    color: #2563eb;
+    font-size: 21px;
+}
+
+.sf-device-simulator-heading h2 {
+    margin: 0;
+
+    color: #0f172a;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.sf-device-simulator-heading p {
+    margin: 4px 0 0;
+
+    color: #64748b;
+    font-size: 12px;
+}
+
+.sf-device-simulator-header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.sf-simulator-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sf-simulator-status-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+}
+
+.sf-simulator-status-connecting {
+    color: #d97706;
+}
+
+.sf-simulator-status-connecting .sf-simulator-status-dot {
+    background: #f59e0b;
+}
+
+.sf-simulator-status-ready {
+    color: #16a34a;
+}
+
+.sf-simulator-status-ready .sf-simulator-status-dot {
+    background: #22c55e;
+}
+
+.sf-simulator-status-error {
+    color: #dc2626;
+}
+
+.sf-simulator-status-error .sf-simulator-status-dot {
+    background: #ef4444;
+}
+
+.sf-device-simulator-close {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 7px;
+
+    background: transparent;
+    color: #64748b;
+
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.sf-device-simulator-close:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.sf-device-simulator-body {
+    position: relative;
+
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    overflow: hidden;
+}
+
+.sf-device-simulator-error {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    width: min(360px, 90%);
+
+    transform: translate(-50%, -50%);
+
+    padding: 24px;
+
+    background: #ffffff;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.15);
+    text-align: center;
+}
+
+.sf-device-simulator-error strong {
+    color: #dc2626;
+    font-size: 15px;
+}
+
+.sf-device-simulator-error p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.sf-device-simulator-error button {
+    margin-top: 10px;
+    padding: 9px 16px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .sf-device-simulator-overlay {
+        padding: 0;
+    }
+
+    .sf-device-simulator {
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+    }
+
+    .sf-device-simulator-header {
+        min-height: 60px;
+        padding: 0 12px;
+    }
+
+    .sf-device-simulator-header-right {
+        gap: 10px;
+    }
+
+    .sf-simulator-status {
+        font-size: 10px;
+    }
+}
+.sf-simulator-header-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 8px 11px;
+
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sf-simulator-header-action:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #2563eb;
+}
+
+.sf-device-simulator:fullscreen {
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+
+    border: none;
+    border-radius: 0;
+}
+
+.sf-device-simulator:fullscreen .sf-device-simulator-body {
+    min-height: 0;
+}

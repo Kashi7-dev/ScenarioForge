@@ -9,7 +9,6 @@ interface TouchGestureOptions {
   doubleTapDelay?: number;
 
   onSingleTap: () => void;
-
   onDoubleTap: (zone: TapZone) => void;
 }
 
@@ -27,6 +26,10 @@ interface PointerStart {
   time: number;
 }
 
+const MAX_MOVEMENT = 15;
+const MAX_PRESS_DURATION = 350;
+const MAX_DOUBLE_TAP_DISTANCE = 40;
+
 export function useTouchGestures({
   enabled = true,
   doubleTapDelay = 300,
@@ -40,30 +43,20 @@ export function useTouchGestures({
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const singleTapRef = useRef(onSingleTap);
-
   const doubleTapRef = useRef(onDoubleTap);
 
-  // Keep callbacks up to date
+  // ==========================================
+  // CALLBACK REFERENCES
+  // ==========================================
+
   useEffect(() => {
     singleTapRef.current = onSingleTap;
     doubleTapRef.current = onDoubleTap;
   }, [onSingleTap, onDoubleTap]);
 
   // ==========================================
-  // CLEANUP
+  // TIMER
   // ==========================================
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current !== null) {
-        clearTimeout(timerRef.current);
-        timerRef.current = null;
-      }
-
-      lastTapRef.current = null;
-      pointerStartRef.current = null;
-    };
-  }, [enabled, doubleTapDelay]);
 
   function clearTapTimer() {
     if (timerRef.current !== null) {
@@ -72,12 +65,33 @@ export function useTouchGestures({
     }
   }
 
+  function resetGesture() {
+    clearTapTimer();
+
+    lastTapRef.current = null;
+    pointerStartRef.current = null;
+  }
+
+  useEffect(() => {
+    if (!enabled) {
+      resetGesture();
+    }
+
+    return () => {
+      resetGesture();
+    };
+  }, [enabled, doubleTapDelay]);
+
   // ==========================================
-  // DETERMINE TAP ZONE
+  // TAP ZONE
   // ==========================================
 
   function getTapZone(event: ReactPointerEvent<HTMLElement>): TapZone {
     const rect = event.currentTarget.getBoundingClientRect();
+
+    if (rect.width <= 0) {
+      return "center";
+    }
 
     const relativeX = (event.clientX - rect.left) / rect.width;
 
@@ -97,14 +111,10 @@ export function useTouchGestures({
   // ==========================================
 
   function handlePointerDown(event: ReactPointerEvent<HTMLElement>) {
-    if (!enabled) return;
-
-    if (event.pointerType !== "touch") {
-      return;
-    }
+    if (!enabled || event.pointerType !== "touch") return;
 
     if (!event.isPrimary) {
-      handlePointerCancel();
+      pointerStartRef.current = null;
       return;
     }
 
@@ -121,19 +131,13 @@ export function useTouchGestures({
   // ==========================================
 
   function handlePointerUp(event: ReactPointerEvent<HTMLElement>) {
-    if (!enabled) return;
-
-    if (event.pointerType !== "touch") {
-      return;
-    }
+    if (!enabled || event.pointerType !== "touch") return;
 
     const start = pointerStartRef.current;
 
     pointerStartRef.current = null;
 
-    if (!start || start.id !== event.pointerId) {
-      return;
-    }
+    if (!start || start.id !== event.pointerId) return;
 
     const movement = Math.hypot(
       event.clientX - start.x,
@@ -142,14 +146,12 @@ export function useTouchGestures({
 
     const pressDuration = performance.now() - start.time;
 
-    // Ignore swipes and long presses
-    if (movement > 15 || pressDuration > 350) {
-      handlePointerCancel();
+    // Ignore scrolling, swiping and long presses.
+    if (movement > MAX_MOVEMENT || pressDuration > MAX_PRESS_DURATION) {
       return;
     }
 
     const now = performance.now();
-
     const zone = getTapZone(event);
 
     const previousTap = lastTapRef.current;
@@ -161,7 +163,11 @@ export function useTouchGestures({
       Math.hypot(
         event.clientX - previousTap.x,
         event.clientY - previousTap.y,
-      ) <= 40;
+      ) <= MAX_DOUBLE_TAP_DISTANCE;
+
+    // ========================================
+    // DOUBLE TAP
+    // ========================================
 
     if (isDoubleTap) {
       clearTapTimer();
@@ -173,12 +179,19 @@ export function useTouchGestures({
       return;
     }
 
-    // Complete an unrelated previous tap
+    // ========================================
+    // COMPLETE PREVIOUS SINGLE TAP
+    // ========================================
+
     if (previousTap !== null) {
       clearTapTimer();
 
       singleTapRef.current();
     }
+
+    // ========================================
+    // REGISTER NEW TAP
+    // ========================================
 
     lastTapRef.current = {
       time: now,
@@ -203,10 +216,6 @@ export function useTouchGestures({
 
   function handlePointerCancel() {
     pointerStartRef.current = null;
-
-    lastTapRef.current = null;
-
-    clearTapTimer();
   }
 
   return {

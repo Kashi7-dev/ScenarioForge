@@ -1,0 +1,505 @@
+/* ==========================================
+   ADAPTIVE GAME STAGE
+   ========================================== */
+
+/* Common media behavior */
+
+.cinema-media .media-player {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.cinema-media .media-element {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-position: center;
+}
+
+/* ==========================================
+   LANDSCAPE MODE
+   ========================================== */
+
+.player-mode-landscape .cinema-stage {
+    width: 100%;
+}
+
+.player-mode-landscape .cinema-media .media-element {
+    object-fit: contain;
+}
+
+/* ==========================================
+   PORTRAIT MODE
+   ========================================== */
+
+.player-mode-portrait .cinema-stage {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    aspect-ratio: 9 / 16;
+
+    overflow: hidden;
+    background: #020617;
+}
+
+/* Media area */
+
+.player-mode-portrait .cinema-media {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    background: #020617;
+}
+
+.player-mode-portrait .cinema-media .media-player {
+    width: 100%;
+    height: 100%;
+}
+
+.player-mode-portrait .cinema-media .media-element {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Cinematic overlay */
+
+.player-mode-portrait .cinema-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    pointer-events: none;
+
+    background: linear-gradient(to bottom,
+            rgba(2, 6, 23, 0.25) 0%,
+            transparent 25%,
+            transparent 45%,
+            rgba(2, 6, 23, 0.45) 65%,
+            rgba(2, 6, 23, 0.96) 100%);
+}
+
+/* HUD */
+
+.player-mode-portrait .cinema-hud {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 18px 16px;
+
+    pointer-events: none;
+}
+
+.player-mode-portrait .cinema-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    width: min(100%, 230px);
+}
+
+.player-mode-portrait .cinema-stat {
+    width: 100%;
+}
+
+/* Watching indicator */
+
+.player-mode-portrait .cinema-watching-indicator {
+    position: absolute;
+    left: 50%;
+    bottom: 25%;
+
+    z-index: 3;
+
+    transform: translateX(-50%);
+
+    white-space: nowrap;
+}
+
+/* ==========================================
+   DECISION PANEL
+   ========================================== */
+
+.player-mode-portrait .cinema-content {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    z-index: 4;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    width: 100%;
+    max-height: 78%;
+
+    padding: 18px 16px 22px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: linear-gradient(to bottom,
+            rgba(2, 6, 23, 0.88),
+            #020617 20%);
+
+    border-radius: 20px 20px 0 0;
+
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Replay */
+
+.player-mode-portrait .cinema-decision-actions {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+/* Choices */
+
+.player-mode-portrait .cinema-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+}
+
+.player-mode-portrait .cinema-choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 54px;
+
+    padding: 12px 14px;
+
+    text-align: left;
+}
+
+.player-mode-portrait .cinema-choice-text {
+    flex: 1;
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.player-mode-portrait .cinema-no-choices {
+    width: 100%;
+}
+
+/* ==========================================
+   MOBILE PORTRAIT
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    .player-mode-portrait .cinema-stage {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+
+        aspect-ratio: auto;
+        flex: 1;
+    }
+
+    .player-mode-portrait .cinema-media {
+        height: 100%;
+    }
+
+    .player-mode-portrait .cinema-hud {
+        padding:
+            max(14px, env(safe-area-inset-top)) 14px 12px;
+    }
+
+    .player-mode-portrait .cinema-content {
+        max-height: 82%;
+
+        padding:
+            18px 14px max(20px, env(safe-area-inset-bottom));
+    }
+
+    .player-mode-portrait .cinema-choice {
+        min-height: 56px;
+    }
+}
+
+/* ==========================================
+   SMALL MOBILE
+   ========================================== */
+
+@media (max-width: 360px) {
+
+    .player-mode-portrait .cinema-hud {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .player-mode-portrait .cinema-content {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .player-mode-portrait .cinema-choice {
+        gap: 8px;
+        padding: 10px;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .player-mode-portrait .cinema-content {
+        scroll-behavior: auto;
+    }
+}
+/* ==========================================
+   ADAPTIVE CHOICE UI
+   ========================================== */
+
+.cinema-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+
+    width: 100%;
+}
+
+/* Choice Button */
+
+.cinema-choice {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: 58px;
+
+    padding: 14px 16px;
+
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 12px;
+
+    background: rgba(30, 41, 59, 0.95);
+
+    color: #f8fafc;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Choice Letter */
+
+.cinema-choice-letter {
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    border-radius: 9px;
+
+    background: rgba(59, 130, 246, 0.15);
+
+    color: #93c5fd;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* Choice Text */
+
+.cinema-choice-text {
+    flex: 1;
+    min-width: 0;
+
+    color: #e2e8f0;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* Arrow */
+
+.cinema-choice-arrow {
+    flex-shrink: 0;
+
+    color: #94a3b8;
+
+    font-size: 20px;
+
+    transition:
+        transform 0.2s ease,
+        color 0.2s ease;
+}
+
+/* Hover */
+
+@media (hover: hover) {
+    .cinema-choice:hover {
+        border-color: #3b82f6;
+
+        background: rgba(30, 64, 175, 0.25);
+
+        transform: translateY(-2px);
+    }
+
+    .cinema-choice:hover .cinema-choice-arrow {
+        color: #93c5fd;
+        transform: translateX(4px);
+    }
+}
+
+/* Keyboard Focus */
+
+.cinema-choice:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   PORTRAIT CHOICES
+   ========================================== */
+
+.player-mode-portrait .cinema-choices {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+.player-mode-portrait .cinema-choice {
+    min-height: 52px;
+
+    padding: 11px 13px;
+
+    border-radius: 11px;
+
+    background: rgba(30, 41, 59, 0.98);
+}
+
+.player-mode-portrait .cinema-choice-text {
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.player-mode-portrait .cinema-choice-letter {
+    width: 30px;
+    height: 30px;
+}
+
+/* ==========================================
+   LANDSCAPE CHOICES
+   ========================================== */
+
+.player-mode-landscape .cinema-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media (max-width: 600px) {
+    .player-mode-landscape .cinema-choices {
+        grid-template-columns: 1fr;
+    }
+
+    .player-mode-portrait .cinema-choice {
+        min-height: 54px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cinema-choice,
+    .cinema-choice-arrow {
+        transition: none;
+    }
+}
+/* ==========================================
+   MEDIA DISPLAY CONFIGURATION
+   ========================================== */
+
+.cinema-media {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.cinema-media .media-player {
+    overflow: hidden;
+}
+
+.cinema-media .media-element {
+    transition: transform 0.2s ease;
+    will-change: transform;
+}
+
+/* Keep video controls above transformed media */
+
+.cinema-media .video-controls-layer,
+.cinema-media .media-start-overlay,
+.cinema-media .media-loading,
+.cinema-media .media-buffering,
+.cinema-media .media-error {
+    z-index: 5;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .cinema-media .media-element {
+        transition: none;
+    }
+}

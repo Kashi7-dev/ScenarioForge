@@ -5,6 +5,8 @@ import {
   VolumeX,
   Rewind,
   FastForward,
+  Maximize,
+  Minimize,
 } from "lucide-react";
 
 import type { useVideoPlayer } from "../hooks/useVideoPlayer";
@@ -13,6 +15,10 @@ import "../styles/VideoControls.css";
 
 interface VideoControlsProps {
   player: ReturnType<typeof useVideoPlayer>;
+
+  isFullscreen?: boolean;
+
+  onToggleFullscreen?: () => void | Promise<void>;
 }
 
 function formatTime(seconds: number): string {
@@ -33,42 +39,74 @@ function formatTime(seconds: number): string {
   return `${minutes}:${formattedSeconds}`;
 }
 
-export default function VideoControls({ player }: VideoControlsProps) {
-  const progress =
-    player.duration > 0
-      ? Math.min(100, (player.currentTime / player.duration) * 100)
-      : 0;
+export default function VideoControls({
+  player,
+  isFullscreen = false,
+  onToggleFullscreen,
+}: VideoControlsProps) {
+  const hasDuration = Number.isFinite(player.duration) && player.duration > 0;
+
+  const progress = hasDuration
+    ? Math.min(100, Math.max(0, (player.currentTime / player.duration) * 100))
+    : 0;
+
+  const remainingTime = hasDuration
+    ? Math.max(0, player.duration - player.currentTime)
+    : 0;
+
+  const isVolumeMuted = player.isMuted || player.volume === 0;
+
+  const canInteract = hasDuration;
 
   return (
     <div className="video-controls">
-      {/* Progress bar */}
-      <input
-        className="video-progress"
-        type="range"
-        min={0}
-        max={player.duration || 0}
-        step={0.1}
-        value={player.currentTime}
-        disabled={player.duration <= 0}
-        aria-label="Tiến trình video"
-        style={{
-          background: `linear-gradient(
-            to right,
-            #60a5fa ${progress}%,
-            #334155 ${progress}%
-          )`,
-        }}
-        onChange={(event) => player.seek(Number(event.target.value))}
-      />
+      {/* PROGRESS BAR */}
 
-      {/* Controls */}
+      <div className="video-progress-container">
+        <input
+          className="video-progress"
+          type="range"
+          min={0}
+          max={hasDuration ? player.duration : 0}
+          step={0.1}
+          value={Math.min(
+            player.currentTime,
+            hasDuration ? player.duration : 0,
+          )}
+          disabled={!canInteract}
+          aria-label="Tiến trình video"
+          aria-valuetext={`${formatTime(player.currentTime)} / ${formatTime(player.duration)}`}
+          style={{
+            background: `linear-gradient(
+              to right,
+              #60a5fa ${progress}%,
+              #334155 ${progress}%
+            )`,
+          }}
+          onChange={(event) => {
+            const value = Number(event.target.value);
+
+            if (Number.isFinite(value)) {
+              player.seek(value);
+            }
+          }}
+        />
+      </div>
+
+      {/* CONTROL ROW */}
+
       <div className="video-controls-row">
+        {/* LEFT GROUP */}
+
         <div className="video-controls-group">
           <button
             type="button"
             className="video-control-button"
-            onClick={() => void player.togglePlay()}
+            onClick={() => {
+              void player.togglePlay();
+            }}
             aria-label={player.isPlaying ? "Tạm dừng" : "Phát video"}
+            title={player.isPlaying ? "Tạm dừng" : "Phát video"}
           >
             {player.isPlaying ? <Pause size={20} /> : <Play size={20} />}
           </button>
@@ -76,6 +114,7 @@ export default function VideoControls({ player }: VideoControlsProps) {
           <button
             type="button"
             className="video-control-button video-skip"
+            disabled={!canInteract}
             onClick={() => player.skip(-10)}
             aria-label="Lùi 10 giây"
             title="Lùi 10 giây"
@@ -86,6 +125,7 @@ export default function VideoControls({ player }: VideoControlsProps) {
           <button
             type="button"
             className="video-control-button video-skip"
+            disabled={!canInteract}
             onClick={() => player.skip(10)}
             aria-label="Tiến 10 giây"
             title="Tiến 10 giây"
@@ -93,25 +133,26 @@ export default function VideoControls({ player }: VideoControlsProps) {
             <FastForward size={18} />
           </button>
 
-          <span className="video-time">
-            {formatTime(player.currentTime)}
-            {" / "}
-            {formatTime(player.duration)}
-          </span>
+          <div className="video-time" aria-live="off">
+            <span>{formatTime(player.currentTime)}</span>
+
+            <span aria-hidden="true"> / </span>
+
+            <span>{formatTime(player.duration)}</span>
+          </div>
         </div>
+
+        {/* RIGHT GROUP */}
 
         <div className="video-controls-group">
           <button
             type="button"
             className="video-control-button"
             onClick={player.toggleMute}
-            aria-label={player.isMuted ? "Bật âm thanh" : "Tắt âm thanh"}
+            aria-label={isVolumeMuted ? "Bật âm thanh" : "Tắt âm thanh"}
+            title={isVolumeMuted ? "Bật âm thanh" : "Tắt âm thanh"}
           >
-            {player.isMuted || player.volume === 0 ? (
-              <VolumeX size={20} />
-            ) : (
-              <Volume2 size={20} />
-            )}
+            {isVolumeMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
           </button>
 
           <input
@@ -120,20 +161,23 @@ export default function VideoControls({ player }: VideoControlsProps) {
             min={0}
             max={1}
             step={0.05}
-            value={player.isMuted ? 0 : player.volume}
+            value={isVolumeMuted ? 0 : player.volume}
             aria-label="Âm lượng"
-            onChange={(event) =>
-              player.changeVolume(Number(event.target.value))
-            }
+            aria-valuetext={`${Math.round(
+              (isVolumeMuted ? 0 : player.volume) * 100,
+            )}%`}
+            onChange={(event) => {
+              player.changeVolume(Number(event.target.value));
+            }}
           />
 
           <select
             className="video-speed"
             aria-label="Tốc độ phát"
             value={player.playbackRate}
-            onChange={(event) =>
-              player.changePlaybackRate(Number(event.target.value))
-            }
+            onChange={(event) => {
+              player.changePlaybackRate(Number(event.target.value));
+            }}
           >
             <option value={0.5}>0.5x</option>
             <option value={0.75}>0.75x</option>
@@ -142,8 +186,30 @@ export default function VideoControls({ player }: VideoControlsProps) {
             <option value={1.5}>1.5x</option>
             <option value={2}>2x</option>
           </select>
+
+          {/* FULLSCREEN */}
+
+          <button
+            type="button"
+            className="video-control-button video-fullscreen"
+            onClick={() => {
+              void onToggleFullscreen?.();
+            }}
+            aria-label={
+              isFullscreen ? "Thoát toàn màn hình" : "Mở toàn màn hình"
+            }
+            title={isFullscreen ? "Thoát toàn màn hình" : "Mở toàn màn hình"}
+          >
+            {isFullscreen ? <Minimize size={20} /> : <Maximize size={20} />}
+          </button>
         </div>
       </div>
+
+      {/* SCREEN READER */}
+
+      <span className="sr-only">
+        Thời gian còn lại: {formatTime(remainingTime)}
+      </span>
     </div>
   );
 }

@@ -32,11 +32,18 @@ function requireMedia(mediaId: string): MediaAsset {
 
 // Convert MediaAsset into a stable GameMedia reference.
 
-function toGameMedia(asset: MediaAsset): GameMedia {
+function toGameMedia(asset: MediaAsset, current?: GameMedia): GameMedia {
+  const sameAsset =
+    current?.mediaId === asset.id && current?.type === asset.type;
+
   return {
     type: asset.type,
     url: asset.url,
     mediaId: asset.id,
+
+    ...(sameAsset && current?.display
+      ? { display: { ...current.display } }
+      : {}),
   };
 }
 
@@ -105,7 +112,7 @@ export function assignSceneMedia(
 
   const asset = requireMedia(mediaId);
 
-  const media = toGameMedia(asset);
+  const media = toGameMedia(asset, scene.media);
 
   // No changes are required when the
   // complete media reference is identical.
@@ -282,6 +289,69 @@ export function removeEndingMedia(gameId: string, endingId: string): void {
 
               return updatedEnding;
             }),
+          }
+        : item,
+    ),
+  }));
+}
+// ==========================================
+// UPDATE SCENE MEDIA DISPLAY SETTINGS
+// ==========================================
+
+import type { MediaDisplaySettings } from "../../types/game";
+
+export function updateSceneMediaDisplay(
+  gameId: string,
+  sceneId: string,
+  display: MediaDisplaySettings,
+): void {
+  const game = requireGame(gameId);
+
+  const scene = game.scenes.find((item) => item.id === sceneId);
+
+  if (!scene) {
+    throw new Error("Scene not found.");
+  }
+
+  if (!scene.media) {
+    throw new Error("Scene has no assigned media.");
+  }
+
+  const positionX = Math.min(100, Math.max(0, display.positionX ?? 50));
+
+  const positionY = Math.min(100, Math.max(0, display.positionY ?? 50));
+
+  const zoom = Math.min(2, Math.max(1, display.zoom ?? 1));
+
+  if (
+    display.fit !== undefined &&
+    display.fit !== "cover" &&
+    display.fit !== "contain"
+  ) {
+    throw new Error("Invalid media fit mode.");
+  }
+
+  useGameStore.setState((state) => ({
+    games: state.games.map((item) =>
+      item.id === gameId
+        ? {
+            ...item,
+            scenes: item.scenes.map((currentScene) =>
+              currentScene.id === sceneId && currentScene.media
+                ? {
+                    ...currentScene,
+                    media: {
+                      ...currentScene.media,
+                      display: {
+                        fit: display.fit ?? "cover",
+                        positionX,
+                        positionY,
+                        zoom,
+                      },
+                    },
+                  }
+                : currentScene,
+            ),
           }
         : item,
     ),

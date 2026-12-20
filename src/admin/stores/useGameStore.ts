@@ -6,6 +6,9 @@ import type {
   GameChoice,
   GameEnding,
   StatDefinition,
+  ChoiceCondition,
+  ChoiceConditionOperator,
+  GameDisplayMode,
 } from "../../types/game";
 
 import type {
@@ -43,7 +46,6 @@ interface GameStore {
   createGame: (data: GameFormData) => string;
 
   updateGame: (gameId: string, data: GameFormData) => void;
-
   deleteGame: (gameId: string) => void;
 
   duplicateGame: (gameId: string) => string | undefined;
@@ -61,7 +63,7 @@ interface GameStore {
   duplicateScene: (gameId: string, sceneId: string) => string | undefined;
 
   setStartScene: (gameId: string, sceneId: string) => void;
-
+  setGameDisplayMode: (gameId: string, displayMode: GameDisplayMode) => void;
   // CHOICE ACTIONS
 
   createChoice: (
@@ -91,7 +93,6 @@ interface GameStore {
     choiceId: string,
     direction: ChoiceMoveDirection,
   ) => void;
-
   // ENDING ACTIONS
 
   createEnding: (gameId: string, data: EndingFormData) => string;
@@ -194,6 +195,7 @@ function validateChoiceData(game: Game, data: ChoiceFormData): ChoiceFormData {
     throw new Error("The destination node does not exist.");
   }
 
+  // Validate stat effects
   const effects: Record<string, number> = {};
 
   for (const [statId, value] of Object.entries(data.effects)) {
@@ -212,10 +214,47 @@ function validateChoiceData(game: Game, data: ChoiceFormData): ChoiceFormData {
     }
   }
 
+  // Validate conditional requirements
+  const validOperators: ChoiceConditionOperator[] = [
+    ">=",
+    "<=",
+    ">",
+    "<",
+    "==",
+    "!=",
+  ];
+
+  const conditions: ChoiceCondition[] = (data.conditions ?? []).map(
+    (condition) => {
+      const statExists = game.stats.some(
+        (stat) => stat.id === condition.statId,
+      );
+
+      if (!statExists) {
+        throw new Error(`Unknown condition stat: ${condition.statId}`);
+      }
+
+      if (!validOperators.includes(condition.operator)) {
+        throw new Error(`Invalid condition operator for ${condition.statId}.`);
+      }
+
+      if (!Number.isFinite(condition.value)) {
+        throw new Error(`Invalid condition value for ${condition.statId}.`);
+      }
+
+      return {
+        statId: condition.statId,
+        operator: condition.operator,
+        value: condition.value,
+      };
+    },
+  );
+
   return {
     text,
     nextSceneId: data.nextSceneId,
     effects,
+    conditions,
   };
 }
 
@@ -427,6 +466,15 @@ export const useGameStore = create<GameStore>((set, get) => ({
               description: data.description.trim(),
             }
           : game,
+      ),
+    }));
+  },
+  setGameDisplayMode: (gameId, displayMode) => {
+    set((state) => ({
+      games: state.games.map((game) =>
+        game.id === gameId
+          ? { ...game, displayMode }
+          : game
       ),
     }));
   },
@@ -677,9 +725,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const clonedData = validateChoiceData(game, {
       text: `${originalChoice.text.slice(0, 493)} (Copy)`,
       nextSceneId: originalChoice.nextSceneId,
+
       effects: {
         ...originalChoice.effects,
       },
+
+      conditions: (originalChoice.conditions ?? []).map((condition) => ({
+        ...condition,
+      })),
     });
 
     const newChoice: GameChoice = {
@@ -910,6 +963,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
               effects: Object.fromEntries(
                 Object.entries(choice.effects).filter(([id]) => id !== statId),
+              ),
+
+              conditions: (choice.conditions ?? []).filter(
+                (condition) => condition.statId !== statId,
               ),
             })),
           })),

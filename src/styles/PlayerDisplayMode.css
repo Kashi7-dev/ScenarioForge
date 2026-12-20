@@ -1,0 +1,176 @@
+/* ==========================================
+   BASE
+========================================== */
+
+.cinema-app {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   LANDSCAPE MODE
+========================================== */
+
+.player-mode-landscape .player-frame-landscape {
+    width: min(100%, 1200px);
+    margin-inline: auto;
+}
+
+/* ==========================================
+   PORTRAIT MODE - DESKTOP
+========================================== */
+
+.player-mode-portrait {
+    min-height: 100vh;
+
+    background: #080b12;
+}
+
+.player-mode-portrait .cinema-header {
+    width: 100%;
+}
+
+.player-mode-portrait .cinema-game-title {
+    text-align: center;
+}
+
+.player-mode-portrait .player-frame-portrait {
+    width: min(100%, 430px);
+
+    min-height: min(850px, calc(100dvh - 170px));
+
+    margin: 20px auto;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    border-radius: 22px;
+
+    background: #000000;
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.45);
+}
+
+.player-mode-portrait .player-frame-portrait .player-content {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.player-mode-portrait .cinema-footer {
+    text-align: center;
+}
+
+/* ==========================================
+   PORTRAIT FULLSCREEN
+========================================== */
+
+.player-mode-portrait .player-frame-portrait.is-expanded,
+.player-mode-portrait .player-frame-portrait.is-immersive {
+    width: 100%;
+    max-width: none;
+
+    height: 100%;
+    min-height: 100%;
+
+    margin: 0;
+
+    border: 0;
+    border-radius: 0;
+}
+
+/* ==========================================
+   MOBILE PORTRAIT
+========================================== */
+
+@media (max-width: 600px) {
+
+    .player-mode-portrait {
+        width: 100%;
+        min-height: 100dvh;
+
+        overflow-x: hidden;
+
+        background: #000000;
+    }
+
+    .player-mode-portrait .cinema-header,
+    .player-mode-portrait .cinema-game-title,
+    .player-mode-portrait .cinema-footer {
+        display: none;
+    }
+
+    .player-mode-portrait .player-frame-portrait {
+        position: relative;
+
+        width: 100%;
+        max-width: none;
+
+        height: 100dvh;
+        min-height: 100dvh;
+
+        margin: 0;
+
+        border: 0;
+        border-radius: 0;
+
+        overflow: hidden;
+
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+
+        box-shadow: none;
+    }
+
+    .player-mode-portrait .player-toolbar {
+        flex-shrink: 0;
+
+        padding:
+            10px 14px;
+    }
+
+    .player-mode-portrait .player-content {
+        flex: 1;
+        min-height: 0;
+
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+}
+
+/* ==========================================
+   MOBILE LANDSCAPE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .player-mode-landscape .player-frame-landscape {
+        width: 100%;
+        max-width: 100%;
+
+        margin: 0;
+
+        border-radius: 0;
+    }
+
+}
+
+/* ==========================================
+   SMALL SCREENS
+========================================== */
+
+@media (max-width: 360px) {
+
+    .player-mode-portrait .player-toolbar {
+        padding-inline: 10px;
+    }
+
+}

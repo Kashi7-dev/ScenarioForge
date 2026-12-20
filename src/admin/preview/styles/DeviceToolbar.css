@@ -1,0 +1,222 @@
+/* ========================================
+   DEVICE TOOLBAR
+======================================== */
+
+.sf-device-toolbar {
+    width: 100%;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 16px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+/* ========================================
+   DEVICE SELECTOR
+======================================== */
+
+.sf-device-selector {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px;
+    background: #f3f4f6;
+    border-radius: 9px;
+}
+
+.sf-device-option {
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 11px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sf-device-option:hover {
+    color: #2563eb;
+    background: #e8eefc;
+}
+
+.sf-device-option.active {
+    color: #2563eb;
+    background: #ffffff;
+    border-color: #dbeafe;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* ========================================
+   DIMENSIONS
+======================================== */
+
+.sf-device-dimensions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.sf-device-dimension-label {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.sf-device-dimensions strong {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sf-device-orientation-label {
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* ========================================
+   ORIENTATION
+======================================== */
+
+.sf-device-orientation {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.sf-device-tool-button {
+    min-width: 35px;
+    height: 35px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 9px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sf-device-tool-button:hover:not(:disabled) {
+    color: #2563eb;
+    border-color: #bfdbfe;
+    background: #eff6ff;
+}
+
+.sf-device-tool-button.active {
+    color: #2563eb;
+    border-color: #bfdbfe;
+    background: #eff6ff;
+}
+
+.sf-device-tool-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   ZOOM
+======================================== */
+
+.sf-device-zoom {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding-left: 12px;
+    border-left: 1px solid #e5e7eb;
+}
+
+.sf-device-zoom-value {
+    min-width: 48px;
+    height: 35px;
+    padding: 0 5px;
+    border: none;
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sf-device-zoom-value:hover {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.sf-device-reset {
+    margin-left: 4px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1100px) {
+    .sf-device-toolbar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .sf-device-selector {
+        order: 1;
+    }
+
+    .sf-device-dimensions {
+        order: 2;
+    }
+
+    .sf-device-orientation {
+        order: 3;
+    }
+
+    .sf-device-zoom {
+        order: 4;
+    }
+}
+
+@media (max-width: 600px) {
+    .sf-device-toolbar {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .sf-device-option {
+        padding: 0 8px;
+    }
+
+    .sf-device-option span,
+    .sf-device-tool-button span {
+        display: none;
+    }
+
+    .sf-device-selector {
+        gap: 2px;
+    }
+
+    .sf-device-zoom {
+        padding-left: 7px;
+    }
+}

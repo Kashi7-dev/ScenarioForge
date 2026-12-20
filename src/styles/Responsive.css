@@ -125,15 +125,12 @@
     .cinema-choices {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-
         gap: 10px;
     }
 
     .cinema-choice {
         width: 100%;
-
         min-height: 52px;
-
         padding: 12px;
     }
 
@@ -143,10 +140,7 @@
 
     .result-content {
         padding: 16px;
-
-        padding-bottom:
-            calc(16px + var(--safe-bottom));
-
+        padding-bottom: calc(16px + var(--safe-bottom));
         max-width: 100%;
     }
 
@@ -168,14 +162,9 @@
     }
 
     .cinema-hud {
-        padding-top:
-            calc(8px + var(--safe-top));
-
-        padding-left:
-            calc(12px + var(--safe-left));
-
-        padding-right:
-            calc(12px + var(--safe-right));
+        padding-top: calc(8px + var(--safe-top));
+        padding-left: calc(12px + var(--safe-left));
+        padding-right: calc(12px + var(--safe-right));
     }
 
     .cinema-content {
@@ -185,23 +174,14 @@
         overflow-y: auto;
 
         padding-top: 8px;
-
-        padding-left:
-            calc(12px + var(--safe-left));
-
-        padding-right:
-            calc(12px + var(--safe-right));
-
-        padding-bottom:
-            calc(8px + var(--safe-bottom));
+        padding-left: calc(12px + var(--safe-left));
+        padding-right: calc(12px + var(--safe-right));
+        padding-bottom: calc(8px + var(--safe-bottom));
     }
 
     .cinema-choices {
         display: grid;
-
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
     }
 
@@ -225,6 +205,132 @@
 }
 
 /* ==========================================
+   MOBILE VIDEO CONTROLS
+========================================== */
+
+@media (max-width: 700px) {
+
+    .video-controls {
+        padding:
+            8px calc(10px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(10px + var(--safe-left));
+
+        gap: 6px;
+    }
+
+    .video-controls-row {
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .video-controls-group {
+        gap: 4px;
+        min-width: 0;
+    }
+
+    .video-control-button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .video-progress {
+        min-height: 28px;
+        touch-action: pan-y;
+    }
+
+    .video-volume {
+        display: none;
+    }
+
+    .video-time {
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .video-speed {
+        min-width: 54px;
+        min-height: 44px;
+        font-size: 12px;
+    }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+
+    .video-controls-row {
+        gap: 3px;
+    }
+
+    .video-controls-group {
+        gap: 2px;
+    }
+
+    .video-control-button {
+        min-width: 40px;
+        min-height: 44px;
+    }
+
+    .video-time {
+        font-size: 10px;
+    }
+
+    .video-speed {
+        min-width: 48px;
+        padding: 4px;
+    }
+}
+
+/* ==========================================
+   LANDSCAPE VIDEO CONTROLS
+========================================== */
+
+@media (orientation: landscape) and (max-height: 500px) {
+
+    .video-controls {
+        padding:
+            6px calc(12px + var(--safe-right)) calc(6px + var(--safe-bottom)) calc(12px + var(--safe-left));
+    }
+
+    .video-controls-row {
+        gap: 8px;
+    }
+
+    .video-control-button {
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    .video-progress {
+        min-height: 24px;
+    }
+}
+
+/* ==========================================
+   FULLSCREEN AND IMMERSIVE
+========================================== */
+
+:fullscreen .cinema-hud,
+.media-player.is-expanded .cinema-hud {
+    padding-top: calc(12px + var(--safe-top));
+    padding-left: calc(12px + var(--safe-left));
+    padding-right: calc(12px + var(--safe-right));
+}
+
+:fullscreen .video-controls,
+.media-player.is-expanded .video-controls {
+    padding-bottom: calc(12px + var(--safe-bottom));
+    padding-left: calc(12px + var(--safe-left));
+    padding-right: calc(12px + var(--safe-right));
+}
+
+:fullscreen .cinema-content,
+.media-player.is-expanded .cinema-content {
+    padding-bottom: calc(12px + var(--safe-bottom));
+}
+
+/* ==========================================
    TOUCH DEVICES
 ========================================== */
 
@@ -233,53 +339,23 @@
     .video-control-button,
     .cinema-replay-button,
     .result-restart,
-    .media-retry-button {
+    .media-retry-button,
+    .video-speed {
         min-width: var(--touch-target);
         min-height: var(--touch-target);
     }
 
     .video-progress {
-        min-height: 24px;
+        min-height: 28px;
     }
 
-    .video-speed {
-        min-height: var(--touch-target);
+    .video-control-button:active {
+        background: rgba(148, 163, 184, 0.2);
     }
 
     .cinema-choice:hover {
         transform: none;
     }
-}
-
-/* ==========================================
-   FULLSCREEN SAFE AREA
-========================================== */
-
-:fullscreen .cinema-hud {
-    padding-top:
-        calc(12px + var(--safe-top));
-
-    padding-left:
-        calc(12px + var(--safe-left));
-
-    padding-right:
-        calc(12px + var(--safe-right));
-}
-
-:fullscreen .video-controls {
-    padding-bottom:
-        calc(12px + var(--safe-bottom));
-
-    padding-left:
-        calc(12px + var(--safe-left));
-
-    padding-right:
-        calc(12px + var(--safe-right));
-}
-
-:fullscreen .cinema-content {
-    padding-bottom:
-        calc(12px + var(--safe-bottom));
 }
 
 /* ==========================================
@@ -308,14 +384,15 @@
     .cinema-stat-fill,
     .result-stat-fill,
     .video-controls-layer,
-    .media-center-play {
+    .media-center-play,
+    .video-control-button {
         animation: none !important;
         transition: none !important;
     }
 }
 
 /* ==========================================
-   HIGH CONTRAST PREFERENCE
+   HIGH CONTRAST
 ========================================== */
 
 @media (prefers-contrast: more) {
@@ -339,7 +416,7 @@
 }
 
 /* ==========================================
-   SCREEN READER UTILITY
+   SCREEN READER
 ========================================== */
 
 .sr-only {
