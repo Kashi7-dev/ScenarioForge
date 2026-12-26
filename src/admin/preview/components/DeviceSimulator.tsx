@@ -138,7 +138,6 @@ export default function DeviceSimulator({
 
   useEffect(() => {
     if (status !== "ready") {
-      setDiagnosticResult(null);
       return;
     }
 
@@ -401,7 +400,10 @@ export default function DeviceSimulator({
                 setErrorMessage("");
 
                 if (iframeRef.current) {
-                  iframeRef.current.src = iframeRef.current.src;
+                  const src = iframeRef.current.getAttribute("src");
+                  if (src) {
+                    iframeRef.current.setAttribute("src", src);
+                  }
                 }
               }}
             >
@@ -412,7 +414,9 @@ export default function DeviceSimulator({
 
         {/* RESPONSIVE DIAGNOSTICS */}
 
-        <ResponsiveDiagnostics result={diagnosticResult} />
+        <ResponsiveDiagnostics
+          result={status === "ready" ? diagnosticResult : null}
+        />
       </section>
     </div>
   );

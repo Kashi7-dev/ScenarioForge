@@ -90,7 +90,7 @@ function MediaDialog({
 // ==========================================
 
 interface MediaUploadDialogProps {
-  onUpload: (file: File) => void;
+  onUpload: (file: File) => Promise<unknown> | void;
   onClose: () => void;
 }
 
@@ -101,6 +101,8 @@ export function MediaUploadDialog({
   const [files, setFiles] = useState<File[]>([]);
 
   const [error, setError] = useState("");
+
+  const [submitting, setSubmitting] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -122,20 +124,25 @@ export function MediaUploadDialog({
     setError(errors.join("\n"));
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (submitting) return;
 
     if (files.length === 0) {
       setError("Please select a valid file.");
       return;
     }
 
+    setSubmitting(true);
+    setError("");
+
     const failedFiles: File[] = [];
     const errors: string[] = [];
 
     for (const file of files) {
       try {
-        onUpload(file);
+        await onUpload(file);
       } catch (uploadError) {
         failedFiles.push(file);
 
@@ -148,6 +155,8 @@ export function MediaUploadDialog({
         );
       }
     }
+
+    setSubmitting(false);
 
     if (failedFiles.length > 0) {
       setFiles(failedFiles);
@@ -232,6 +241,7 @@ export function MediaUploadDialog({
           <button
             type="button"
             className="admin-button admin-button-secondary"
+            disabled={submitting}
             onClick={onClose}
           >
             Cancel
@@ -240,10 +250,10 @@ export function MediaUploadDialog({
           <button
             type="submit"
             className="admin-button admin-button-primary"
-            disabled={files.length === 0}
+            disabled={submitting || files.length === 0}
           >
             <Upload size={17} />
-            Add {files.length} File(s)
+            {submitting ? "Saving..." : `Add ${files.length} File(s)`}
           </button>
         </div>
       </form>
@@ -256,7 +266,7 @@ export function MediaUploadDialog({
 // ==========================================
 
 interface MediaUrlDialogProps {
-  onSave: (data: MediaUrlFormData) => void;
+  onSave: (data: MediaUrlFormData) => Promise<unknown> | void;
   onClose: () => void;
 }
 
@@ -269,11 +279,18 @@ export function MediaUrlDialog({ onSave, onClose }: MediaUrlDialogProps) {
 
   const [error, setError] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const [submitting, setSubmitting] = useState(false);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    if (submitting) return;
+
+    setSubmitting(true);
+    setError("");
+
     try {
-      onSave({
+      await onSave({
         name: name.trim(),
         type,
         url: url.trim(),
@@ -286,6 +303,8 @@ export function MediaUrlDialog({ onSave, onClose }: MediaUrlDialogProps) {
           ? saveError.message
           : "Unable to import media.",
       );
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -349,6 +368,7 @@ export function MediaUrlDialog({ onSave, onClose }: MediaUrlDialogProps) {
           <button
             type="button"
             className="admin-button admin-button-secondary"
+            disabled={submitting}
             onClick={onClose}
           >
             Cancel
@@ -357,10 +377,10 @@ export function MediaUrlDialog({ onSave, onClose }: MediaUrlDialogProps) {
           <button
             type="submit"
             className="admin-button admin-button-primary"
-            disabled={!name.trim() || !url.trim()}
+            disabled={submitting || !name.trim() || !url.trim()}
           >
             <Link size={17} />
-            Import Media
+            {submitting ? "Importing..." : "Import Media"}
           </button>
         </div>
       </form>
@@ -374,7 +394,7 @@ export function MediaUrlDialog({ onSave, onClose }: MediaUrlDialogProps) {
 
 interface MediaRenameDialogProps {
   asset: MediaAsset;
-  onSave: (name: string) => void;
+  onSave: (name: string) => Promise<unknown> | void;
   onClose: () => void;
 }
 
@@ -387,11 +407,18 @@ export function MediaRenameDialog({
 
   const [error, setError] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const [submitting, setSubmitting] = useState(false);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    if (submitting) return;
+
+    setSubmitting(true);
+    setError("");
+
     try {
-      onSave(name.trim());
+      await onSave(name.trim());
       onClose();
     } catch (saveError) {
       setError(
@@ -399,6 +426,8 @@ export function MediaRenameDialog({
           ? saveError.message
           : "Unable to rename media.",
       );
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -428,6 +457,7 @@ export function MediaRenameDialog({
           <button
             type="button"
             className="admin-button admin-button-secondary"
+            disabled={submitting}
             onClick={onClose}
           >
             Cancel
@@ -436,10 +466,10 @@ export function MediaRenameDialog({
           <button
             type="submit"
             className="admin-button admin-button-primary"
-            disabled={!name.trim() || name.trim() === asset.name}
+            disabled={submitting || !name.trim() || name.trim() === asset.name}
           >
             <Save size={17} />
-            Save Changes
+            {submitting ? "Saving..." : "Save Changes"}
           </button>
         </div>
       </form>

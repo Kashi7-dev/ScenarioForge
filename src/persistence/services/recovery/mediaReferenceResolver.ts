@@ -45,8 +45,23 @@ export function buildMediaRecoveryIndex(
 // URL VALIDATION
 // ========================================
 
+function hasUnsafeUrlCharacters(url: string): boolean {
+  if (/[\s\\]/.test(url)) {
+    return true;
+  }
+
+  for (let i = 0; i < url.length; i += 1) {
+    const code = url.charCodeAt(i);
+    if (code <= 0x1f || code === 0x7f) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 function isExternalMediaUrl(url: string): boolean {
-  if (!url || /[\s\\\u0000-\u001f\u007f]/.test(url)) {
+  if (!url || hasUnsafeUrlCharacters(url)) {
     return false;
   }
 

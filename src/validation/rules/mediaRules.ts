@@ -20,6 +20,17 @@ interface MediaLocation {
 // VALIDATE MEDIA URL
 // ==========================================
 
+function hasInvalidUrlChars(url: string): boolean {
+  for (let i = 0; i < url.length; i += 1) {
+    const code = url.charCodeAt(i);
+    if (code <= 0x20 || code === 0x7f || url[i] === "\\") {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 function isSupportedMediaUrl(value: string): boolean {
   if (typeof value !== "string") {
     return false;
@@ -34,7 +45,7 @@ function isSupportedMediaUrl(value: string): boolean {
   // Reject whitespace, control characters
   // and backslashes.
 
-  if (/[\u0000-\u0020\u007f\\]/.test(url)) {
+  if (hasInvalidUrlChars(url)) {
     return false;
   }
 

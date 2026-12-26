@@ -239,8 +239,27 @@ export default function SettingsPage() {
   }, []);
 
   useEffect(() => {
-    void refreshDiagnostics();
-  }, [refreshDiagnostics]);
+    let active = true;
+
+    mediaPersistenceService
+      .getStorageSummary()
+      .then((summary) => {
+        if (!active) return;
+        setStorageSummary(summary);
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+        setDiagnosticsError(
+          error instanceof Error
+            ? error.message
+            : "Unable to load storage diagnostics.",
+        );
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleRetryWorkspace = async () => {
     setRetryingWorkspace(true);

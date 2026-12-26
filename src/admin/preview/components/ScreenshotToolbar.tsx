@@ -31,8 +31,11 @@ export default function ScreenshotToolbar({
   const [error, setError] = useState<string | null>(null);
 
   const [screenshot, setScreenshot] = useState<string | null>(null);
+  const [capturedFilename, setCapturedFilename] = useState<string | null>(null);
 
-  const filename = `scenarioforge-${deviceName.toLowerCase().replace(/\s+/g, "-")}-${Date.now()}.png`;
+  function buildFilename() {
+    return `scenarioforge-${deviceName.toLowerCase().replace(/\s+/g, "-")}-${Date.now()}.png`;
+  }
 
   async function handleCapture() {
     const target = targetRef.current;
@@ -47,6 +50,7 @@ export default function ScreenshotToolbar({
     setMessage(null);
 
     try {
+      const filename = buildFilename();
       const result = await captureScreenshot(target, {
         filename,
         pixelRatio: 2,
@@ -58,6 +62,7 @@ export default function ScreenshotToolbar({
       }
 
       setScreenshot(result.dataUrl);
+      setCapturedFilename(filename);
       setMessage("Screenshot captured successfully.");
     } finally {
       setLoading(false);
@@ -67,7 +72,7 @@ export default function ScreenshotToolbar({
   function handleDownload() {
     if (!screenshot) return;
 
-    downloadScreenshot(screenshot, filename);
+    downloadScreenshot(screenshot, capturedFilename ?? buildFilename());
   }
 
   return (

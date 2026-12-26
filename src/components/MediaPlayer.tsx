@@ -103,11 +103,17 @@ function MediaPlayerContent({
   // CUSTOM HOOKS
   // ==========================================
 
-  const player = useVideoPlayer();
+  const { videoRef, ...playerControls } = useVideoPlayer();
 
-  const fullscreen = useFullscreen<HTMLDivElement>(player.videoRef);
+  const {
+    containerRef,
+    isFullscreen,
+    isImmersive,
+    isExpanded,
+    toggleFullscreen,
+  } = useFullscreen<HTMLDivElement>(videoRef);
 
-  const autoHide = useAutoHideControls(player.isPlaying, 3000);
+  const autoHide = useAutoHideControls(playerControls.isPlaying, 3000);
 
   const decisionTrigger = useDecisionTrigger({
     timestamp: decisionTimestamp,
@@ -123,10 +129,13 @@ function MediaPlayerContent({
   const canControlVideo = isVideo && controls && status !== "error";
 
   const showCenterPlay =
-    canControlVideo && status === "ready" && !player.isPlaying && !hasStarted;
+    canControlVideo &&
+    status === "ready" &&
+    !playerControls.isPlaying &&
+    !hasStarted;
 
   const showControls =
-    canControlVideo && (autoHide.visible || !player.isPlaying);
+    canControlVideo && (autoHide.visible || !playerControls.isPlaying);
 
   // ==========================================
   // MEDIA DISPLAY CONFIGURATION
@@ -141,6 +150,8 @@ function MediaPlayerContent({
   const zoom = Math.min(2, Math.max(1, display?.zoom ?? 1));
 
   const mediaStyle: CSSProperties = {
+    boxSizing: "border-box",
+
     ...(display?.fit ? { objectFit: display.fit } : {}),
 
     objectPosition: `${positionX}% ${positionY}%`,
@@ -199,34 +210,34 @@ function MediaPlayerContent({
   useKeyboardShortcuts(
     {
       " ": () => {
-        void player.togglePlay();
+        void playerControls.togglePlay();
         autoHide.showControls();
       },
 
       arrowleft: () => {
-        player.skip(-5);
+        playerControls.skip(-5);
         autoHide.showControls();
       },
 
       arrowright: () => {
-        player.skip(5);
+        playerControls.skip(5);
         autoHide.showControls();
       },
 
       arrowup: () => {
-        player.changeVolume(Math.min(1, player.volume + 0.1));
+        playerControls.changeVolume(Math.min(1, playerControls.volume + 0.1));
 
         autoHide.showControls();
       },
 
       arrowdown: () => {
-        player.changeVolume(Math.max(0, player.volume - 0.1));
+        playerControls.changeVolume(Math.max(0, playerControls.volume - 0.1));
 
         autoHide.showControls();
       },
 
       m: () => {
-        player.toggleMute();
+        playerControls.toggleMute();
         autoHide.showControls();
       },
     },
@@ -249,14 +260,14 @@ function MediaPlayerContent({
   function handleDoubleTap(zone: TapZone) {
     if (!canControlVideo || !hasStarted) return;
 
-    const video = player.videoRef.current;
+    const video = videoRef.current;
 
     if (!video) return;
 
     if (zone === "left") {
       if (!Number.isFinite(video.duration)) return;
 
-      player.skip(-10);
+      playerControls.skip(-10);
 
       showGestureFeedback("backward", 10);
 
@@ -268,7 +279,7 @@ function MediaPlayerContent({
     if (zone === "right") {
       if (!Number.isFinite(video.duration)) return;
 
-      player.skip(10);
+      playerControls.skip(10);
 
       showGestureFeedback("forward", 10);
 
@@ -281,11 +292,11 @@ function MediaPlayerContent({
       const wasPlaying = !video.paused && !video.ended;
 
       if (wasPlaying) {
-        player.pause();
+        playerControls.pause();
 
         showGestureFeedback("pause");
       } else {
-        void player.play().then((success) => {
+        void playerControls.play().then((success) => {
           if (success) {
             showGestureFeedback("play");
           }
@@ -315,7 +326,7 @@ function MediaPlayerContent({
 
     setStatus("ready");
 
-    player.syncState();
+    playerControls.syncState();
 
     onReady?.();
   }
@@ -327,7 +338,7 @@ function MediaPlayerContent({
 
     clearFeedback();
 
-    player.resetState(muted);
+    playerControls.resetState(muted);
 
     onError?.();
   }
@@ -343,7 +354,7 @@ function MediaPlayerContent({
 
     decisionTrigger.resetDecisionPoint();
 
-    player.resetState(muted);
+    playerControls.resetState(muted);
 
     setRetryCount((previous) => previous + 1);
 
@@ -351,9 +362,9 @@ function MediaPlayerContent({
   }
 
   function handleEnded() {
-    player.syncState();
+    playerControls.syncState();
 
-    player.setIsBuffering(false);
+    playerControls.setIsBuffering(false);
 
     autoHide.clearTimer();
 
@@ -365,29 +376,29 @@ function MediaPlayerContent({
   function handlePlay() {
     setHasStarted(true);
 
-    player.syncState();
+    playerControls.syncState();
   }
 
   function handlePause() {
-    player.syncState();
+    playerControls.syncState();
 
-    player.setIsBuffering(false);
+    playerControls.setIsBuffering(false);
   }
 
   function handlePlaying() {
     setHasStarted(true);
 
-    player.setIsBuffering(false);
+    playerControls.setIsBuffering(false);
 
-    player.syncState();
+    playerControls.syncState();
   }
 
   function handleWaiting() {
-    player.setIsBuffering(true);
+    playerControls.setIsBuffering(true);
   }
 
   function handleCanPlay() {
-    player.setIsBuffering(false);
+    playerControls.setIsBuffering(false);
   }
 
   // ==========================================
@@ -395,13 +406,13 @@ function MediaPlayerContent({
   // ==========================================
 
   function handleTimeUpdate() {
-    const video = player.videoRef.current;
+    const video = videoRef.current;
 
     if (!video) return;
 
     decisionTrigger.checkDecisionPoint(video);
 
-    player.syncState();
+    playerControls.syncState();
   }
 
   // ==========================================
@@ -409,7 +420,7 @@ function MediaPlayerContent({
   // ==========================================
 
   async function handleStartPlayback() {
-    const success = await player.play();
+    const success = await playerControls.play();
 
     if (success) {
       setHasStarted(true);
@@ -439,21 +450,27 @@ function MediaPlayerContent({
 
   return (
     <div
-      ref={fullscreen.containerRef}
-      className={`media-player ${fullscreen.isExpanded ? "is-expanded" : ""}`}
+      ref={containerRef}
+      className={`media-player ${isExpanded ? "is-expanded" : ""}`}
       data-media-type={media?.type ?? "empty"}
-      data-fullscreen={fullscreen.isFullscreen}
-      data-immersive={fullscreen.isImmersive}
+      data-orientation={
+        typeof window !== "undefined" &&
+        window.matchMedia("(orientation: landscape)").matches
+          ? "landscape"
+          : "portrait"
+      }
+      data-fullscreen={isFullscreen}
+      data-immersive={isImmersive}
       data-status={status}
       data-controls-visible={showControls}
-      aria-busy={status === "loading" || player.isBuffering}
+      aria-busy={status === "loading" || playerControls.isBuffering}
       onPointerMove={(event) => {
         if (canControlVideo && event.pointerType === "mouse") {
           autoHide.showControls();
         }
       }}
       onPointerLeave={(event) => {
-        if (event.pointerType === "mouse" && player.isPlaying) {
+        if (event.pointerType === "mouse" && playerControls.isPlaying) {
           autoHide.hideControls();
         }
       }}
@@ -479,7 +496,7 @@ function MediaPlayerContent({
         <>
           <video
             key={retryCount}
-            ref={player.videoRef}
+            ref={videoRef}
             className={`media-element ${
               canControlVideo ? "media-touch-enabled" : ""
             }`}
@@ -491,6 +508,7 @@ function MediaPlayerContent({
             controls={false}
             playsInline
             preload="metadata"
+            disablePictureInPicture
             onPointerDown={touchGestures.handlePointerDown}
             onPointerCancel={touchGestures.handlePointerCancel}
             onPointerUp={(event) => {
@@ -515,13 +533,13 @@ function MediaPlayerContent({
 
               touchGestures.handlePointerUp(event);
             }}
-            onLoadedMetadata={player.syncState}
+            onLoadedMetadata={playerControls.syncState}
             onLoadedData={handleReady}
-            onDurationChange={player.syncState}
+            onDurationChange={playerControls.syncState}
             onTimeUpdate={handleTimeUpdate}
             onSeeked={handleTimeUpdate}
-            onVolumeChange={player.syncState}
-            onRateChange={player.syncState}
+            onVolumeChange={playerControls.syncState}
+            onRateChange={playerControls.syncState}
             onPlay={handlePlay}
             onPause={handlePause}
             onPlaying={handlePlaying}
@@ -584,9 +602,9 @@ function MediaPlayerContent({
               }}
             >
               <VideoControls
-                player={player}
-                isFullscreen={fullscreen.isExpanded}
-                onToggleFullscreen={fullscreen.toggleFullscreen}
+                player={playerControls}
+                isFullscreen={isExpanded}
+                onToggleFullscreen={toggleFullscreen}
               />
             </div>
           )}
@@ -607,8 +625,8 @@ function MediaPlayerContent({
 
       {status === "ready" &&
         isVideo &&
-        player.isBuffering &&
-        player.isPlaying && (
+        playerControls.isBuffering &&
+        playerControls.isPlaying && (
           <div className="media-buffering" role="status">
             <div className="media-spinner" />
 

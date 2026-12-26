@@ -31,8 +31,8 @@ import {
   MediaSummary,
   SerializationErrors,
   SerializationWarnings,
-  formatSerializationSize,
 } from "./SerializationFeedback";
+import { formatSerializationSize } from "./serializationUtils";
 
 interface ImportGameDialogProps {
   onClose: () => void;

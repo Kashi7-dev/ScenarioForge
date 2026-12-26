@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 import type { PointerEvent as ReactPointerEvent } from "react";
 
@@ -58,29 +58,27 @@ export function useTouchGestures({
   // TIMER
   // ==========================================
 
-  function clearTapTimer() {
+  const clearTapTimer = useCallback(() => {
     if (timerRef.current !== null) {
       clearTimeout(timerRef.current);
       timerRef.current = null;
     }
-  }
+  }, []);
 
-  function resetGesture() {
+  const resetGesture = useCallback(() => {
     clearTapTimer();
 
     lastTapRef.current = null;
     pointerStartRef.current = null;
-  }
+  }, [clearTapTimer]);
 
   useEffect(() => {
     if (!enabled) {
       resetGesture();
     }
 
-    return () => {
-      resetGesture();
-    };
-  }, [enabled, doubleTapDelay]);
+    return resetGesture;
+  }, [enabled, doubleTapDelay, resetGesture]);
 
   // ==========================================
   // TAP ZONE
@@ -185,6 +183,8 @@ export function useTouchGestures({
 
     if (previousTap !== null) {
       clearTapTimer();
+
+      lastTapRef.current = null;
 
       singleTapRef.current();
     }

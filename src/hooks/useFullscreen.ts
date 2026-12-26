@@ -29,9 +29,11 @@ export function useFullscreen<T extends HTMLElement>(
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isImmersive, setIsImmersive] = useState(false);
 
-  const syncFullscreenState = useCallback(() => {
-    const doc = document as DocumentWithFullscreen;
+  // ==========================================
+  // FULLSCREEN STATE
+  // ==========================================
 
+  const syncFullscreenState = useCallback(() => {
     const video = videoRef?.current as
       | VideoElementWithFullscreen
       | null
@@ -40,7 +42,9 @@ export function useFullscreen<T extends HTMLElement>(
     const nativeFullscreen = video?.webkitDisplayingFullscreen ?? false;
 
     const fullscreenElement =
-      document.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
+      document.fullscreenElement ??
+      (document as DocumentWithFullscreen).webkitFullscreenElement ??
+      null;
 
     setIsFullscreen(
       fullscreenElement === containerRef.current || nativeFullscreen,
@@ -52,18 +56,59 @@ export function useFullscreen<T extends HTMLElement>(
   // ==========================================
 
   useEffect(() => {
-    const video = videoRef?.current as
-      | VideoElementWithFullscreen
-      | null
-      | undefined;
+    let observedVideo: VideoElementWithFullscreen | null = null;
+
+    function attachVideoEvents() {
+      const nextVideo = videoRef?.current as
+        | VideoElementWithFullscreen
+        | null
+        | undefined;
+
+      if (observedVideo === nextVideo) return;
+
+      if (observedVideo) {
+        observedVideo.removeEventListener(
+          "webkitbeginfullscreen",
+          syncFullscreenState,
+        );
+
+        observedVideo.removeEventListener(
+          "webkitendfullscreen",
+          syncFullscreenState,
+        );
+      }
+
+      observedVideo = nextVideo ?? null;
+
+      observedVideo?.addEventListener(
+        "webkitbeginfullscreen",
+        syncFullscreenState,
+      );
+
+      observedVideo?.addEventListener(
+        "webkitendfullscreen",
+        syncFullscreenState,
+      );
+
+      syncFullscreenState();
+    }
 
     document.addEventListener("fullscreenchange", syncFullscreenState);
 
     document.addEventListener("webkitfullscreenchange", syncFullscreenState);
 
-    video?.addEventListener("webkitbeginfullscreen", syncFullscreenState);
+    attachVideoEvents();
 
-    video?.addEventListener("webkitendfullscreen", syncFullscreenState);
+    const observer = new MutationObserver(() => {
+      attachVideoEvents();
+    });
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current, {
+        childList: true,
+        subtree: true,
+      });
+    }
 
     return () => {
       document.removeEventListener("fullscreenchange", syncFullscreenState);
@@ -73,9 +118,17 @@ export function useFullscreen<T extends HTMLElement>(
         syncFullscreenState,
       );
 
-      video?.removeEventListener("webkitbeginfullscreen", syncFullscreenState);
+      observedVideo?.removeEventListener(
+        "webkitbeginfullscreen",
+        syncFullscreenState,
+      );
 
-      video?.removeEventListener("webkitendfullscreen", syncFullscreenState);
+      observedVideo?.removeEventListener(
+        "webkitendfullscreen",
+        syncFullscreenState,
+      );
+
+      observer.disconnect();
     };
   }, [videoRef, syncFullscreenState]);
 
@@ -87,11 +140,17 @@ export function useFullscreen<T extends HTMLElement>(
     if (!isFullscreen && !isImmersive) return;
 
     const previousOverflow = document.body.style.overflow;
+    const previousTouchAction = document.body.style.touchAction;
 
     document.body.style.overflow = "hidden";
 
+    if (isImmersive) {
+      document.body.style.touchAction = "none";
+    }
+
     return () => {
       document.body.style.overflow = previousOverflow;
+      document.body.style.touchAction = previousTouchAction;
     };
   }, [isFullscreen, isImmersive]);
 
@@ -148,7 +207,6 @@ export function useFullscreen<T extends HTMLElement>(
       }
 
       // Native iOS video fullscreen fallback.
-
       if (video?.webkitEnterFullscreen) {
         video.webkitEnterFullscreen();
 
@@ -156,7 +214,6 @@ export function useFullscreen<T extends HTMLElement>(
       }
 
       // CSS immersive fallback.
-
       setIsImmersive(true);
     } catch (error) {
       console.warn("Fullscreen API unavailable. Using immersive mode.", error);
@@ -219,11 +276,18 @@ export function useFullscreen<T extends HTMLElement>(
     }
   }, [isImmersive, videoRef, enterFullscreen, exitFullscreen]);
 
+  // ==========================================
+  // RETURN
+  // ==========================================
+
   return {
     containerRef,
+
     isFullscreen,
     isImmersive,
+
     isExpanded: isFullscreen || isImmersive,
+
     enterFullscreen,
     exitFullscreen,
     toggleFullscreen,

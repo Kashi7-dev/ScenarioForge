@@ -41,13 +41,6 @@ export interface MediaDisplaySettings {
    */
   zoom?: number;
 }
-
-export interface MediaDisplaySettings {
-  fit?: MediaFitMode;
-  positionX?: number;
-  positionY?: number;
-  zoom?: number;
-}
 // ==========================================
 // GAME MEDIA
 // ==========================================

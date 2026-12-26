@@ -70,15 +70,22 @@ export function useAutoHideControls(isPlaying: boolean, delay = 3000) {
   // ==========================================
 
   useEffect(() => {
-    if (isPlaying) {
-      showControls();
-    } else {
-      clearTimer();
-      setVisible(true);
+    clearTimer();
+
+    if (!isPlaying) {
+      return;
     }
 
+    timerRef.current = setTimeout(
+      () => {
+        setVisible(false);
+        timerRef.current = null;
+      },
+      Math.max(500, delay),
+    );
+
     return clearTimer;
-  }, [isPlaying, showControls, clearTimer]);
+  }, [isPlaying, delay, clearTimer]);
 
   // ==========================================
   // CLEANUP
@@ -89,7 +96,7 @@ export function useAutoHideControls(isPlaying: boolean, delay = 3000) {
   }, [clearTimer]);
 
   return {
-    visible,
+    visible: !isPlaying || visible,
     showControls,
     hideControls,
     toggleControls,

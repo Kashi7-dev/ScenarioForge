@@ -14,7 +14,7 @@ import type { useVideoPlayer } from "../hooks/useVideoPlayer";
 import "../styles/VideoControls.css";
 
 interface VideoControlsProps {
-  player: ReturnType<typeof useVideoPlayer>;
+  player: Omit<ReturnType<typeof useVideoPlayer>, "videoRef">;
 
   isFullscreen?: boolean;
 

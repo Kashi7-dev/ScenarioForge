@@ -199,7 +199,8 @@ export default function MediaLibrary() {
         </div>
 
         <small>
-          Local files are temporary and will not survive a page reload.
+          Uploaded files are saved locally in IndexedDB and persist across
+          page reloads.
         </small>
       </section>
 
@@ -243,18 +244,14 @@ export default function MediaLibrary() {
 
       {dialog.type === "upload" && (
         <MediaUploadDialog
-          onUpload={(file) => {
-            addLocalMedia(file);
-          }}
+          onUpload={(file) => addLocalMedia(file)}
           onClose={closeDialog}
         />
       )}
 
       {dialog.type === "url" && (
         <MediaUrlDialog
-          onSave={(data) => {
-            addUrlMedia(data);
-          }}
+          onSave={(data) => addUrlMedia(data)}
           onClose={closeDialog}
         />
       )}

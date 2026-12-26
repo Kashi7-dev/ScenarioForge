@@ -104,25 +104,15 @@ export default function GameCard({
             <Settings2 size={16} />
             Edit Content
           </Link>
-          {isDemoGame ? (
+          {isDemoGame && (
             <Link
               to="/play"
               className="admin-button admin-button-secondary"
               title="Play the original demo"
             >
               <Play size={16} />
-              Preview
+              Play Demo
             </Link>
-          ) : (
-            <button
-              type="button"
-              className="admin-button admin-button-secondary"
-              disabled
-              title="Game preview is available in Phase 8.10"
-            >
-              <Play size={16} />
-              Preview
-            </button>
           )}
           <ExportGameButton game={game} />
           {onEdit && (

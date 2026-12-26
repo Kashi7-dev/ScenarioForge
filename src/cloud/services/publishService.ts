@@ -145,8 +145,7 @@ export const publishService = {
   },
 
   /**
-   * Unpublish will be migrated to the secure API
-   * in the next step.
+   * Unpublish a game through the secure Vercel API.
    */
   async unpublishGame(gameId: string): Promise<void> {
     if (!gameId?.trim()) {

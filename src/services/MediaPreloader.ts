@@ -55,10 +55,13 @@ class MediaPreloader {
     entry.promise = new Promise<boolean>((resolve) => {
       let settled = false;
 
-      let timer: ReturnType<typeof setTimeout>;
+      let timer: ReturnType<typeof setTimeout> | null = null;
 
       const cleanupListeners = () => {
-        clearTimeout(timer);
+        if (timer !== null) {
+          clearTimeout(timer);
+          timer = null;
+        }
 
         element.removeEventListener("load", handleReady);
 

@@ -15,8 +15,19 @@ interface UrlClassification {
   message: string;
 }
 
+function hasInvalidUrlCharacters(url: string): boolean {
+  for (let i = 0; i < url.length; i += 1) {
+    const code = url.charCodeAt(i);
+    if (code <= 0x20 || code === 0x7f || url[i] === "\\") {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 export function classifyMediaUrl(url: string): UrlClassification {
-  if (!url || url !== url.trim() || /[\u0000-\u0020\u007f\\]/.test(url)) {
+  if (!url || url !== url.trim() || hasInvalidUrlCharacters(url)) {
     return {
       status: "non-portable",
       message: "Media URL is invalid.",

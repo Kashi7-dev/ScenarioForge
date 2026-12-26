@@ -21,6 +21,7 @@ import type { Game } from "../../types/game";
 import type { EditorTab } from "../types/admin";
 
 import { useGameStore } from "../stores/useGameStore";
+import { usePersistenceStore } from "../../persistence/stores/usePersistenceStore";
 
 import SceneList from "../components/editor/SceneList";
 
@@ -87,6 +88,18 @@ function GameEditorWorkspace({ game }: GameEditorWorkspaceProps) {
   const [requestedEndingId, setRequestedEndingId] = useState<
     string | undefined
   >(undefined);
+
+  const saveStatus = usePersistenceStore((state) => state.saveStatus);
+  const saveError = usePersistenceStore((state) => state.saveError);
+
+  const persistenceLabel =
+    saveStatus === "saving"
+      ? "Saving to local storage..."
+      : saveStatus === "pending"
+        ? "Unsaved changes..."
+        : saveStatus === "error"
+          ? `Save error${saveError ? `: ${saveError}` : ""}`
+          : "Saved to local storage";
 
   // =====================================
   // DERIVED DATA
@@ -532,7 +545,7 @@ function GameEditorWorkspace({ game }: GameEditorWorkspaceProps) {
       ===================================== */}
 
       <footer className="editor-status-bar">
-        <span>Local workspace — in memory</span>
+        <span>{persistenceLabel}</span>
 
         <div>
           <span>{game.scenes.length} Scenes</span>

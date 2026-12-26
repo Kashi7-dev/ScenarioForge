@@ -57,6 +57,8 @@ function SimulatorPreviewWorkspace({ gameId }: SimulatorPreviewWorkspaceProps) {
 
   const [error, setError] = useState<string | null>(null);
 
+  const [ownedSessionId, setOwnedSessionId] = useState<string | null>(null);
+
   const sessionRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -131,6 +133,8 @@ function SimulatorPreviewWorkspace({ gameId }: SimulatorPreviewWorkspaceProps) {
 
       sessionRef.current = result.data.id;
 
+      setOwnedSessionId(result.data.id);
+
       setError(null);
 
       setReceivedGame(true);
@@ -169,7 +173,7 @@ function SimulatorPreviewWorkspace({ gameId }: SimulatorPreviewWorkspaceProps) {
   const activeSession =
     session &&
     session.snapshot.sourceGameId === gameId &&
-    session.id === sessionRef.current
+    session.id === ownedSessionId
       ? session
       : null;
 
@@ -244,9 +248,25 @@ function PreviewWorkspace({ gameId }: PreviewWorkspaceProps) {
 
   const [showDebugger, setShowDebugger] = useState(true);
 
-  const [ownedSessionId, setOwnedSessionId] = useState<string | null>(null);
+  const [ownedSessionId, setOwnedSessionId] = useState<string | null>(() => {
+    if (!routeOptions.autoStart) {
+      return null;
+    }
 
-  const ownedSessionRef = useRef<string | null>(null);
+    const result = openPreview(gameId, {
+      mode: routeOptions.mode,
+      startSceneId: routeOptions.startSceneId || undefined,
+    });
+
+    if (result.success) {
+      startPreview(result.data.id);
+      return result.data.id;
+    }
+
+    return null;
+  });
+
+  const ownedSessionRef = useRef<string | null>(ownedSessionId);
 
   const activeSession =
     session &&
@@ -272,22 +292,6 @@ function PreviewWorkspace({ gameId }: PreviewWorkspaceProps) {
   useEffect(() => {
     clearIssues();
 
-    if (routeOptions.autoStart) {
-      const result = openPreview(gameId, {
-        mode: routeOptions.mode,
-
-        startSceneId: routeOptions.startSceneId || undefined,
-      });
-
-      if (result.success) {
-        ownedSessionRef.current = result.data.id;
-
-        setOwnedSessionId(result.data.id);
-
-        startPreview(result.data.id);
-      }
-    }
-
     return () => {
       const current = usePreviewStore.getState().session;
 
@@ -297,14 +301,7 @@ function PreviewWorkspace({ gameId }: PreviewWorkspaceProps) {
 
       ownedSessionRef.current = null;
     };
-  }, [
-    gameId,
-    routeOptions,
-    openPreview,
-    startPreview,
-    closePreview,
-    clearIssues,
-  ]);
+  }, [gameId, closePreview, clearIssues]);
 
   // ========================================
   // PREVIEW ACTIONS

@@ -1,6 +1,8 @@
-import { Menu, ChevronRight, ExternalLink } from "lucide-react";
+import { Menu, ChevronRight, ExternalLink, LogOut } from "lucide-react";
 
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+
+import { useAuth } from "../../auth/useAuth";
 
 interface AdminHeaderProps {
   onMenuClick: () => void;
@@ -11,16 +13,40 @@ const pageTitles: Record<string, string> = {
   "/admin": "Dashboard",
   "/admin/games": "My Games",
   "/admin/media": "Media Library",
+  "/admin/promotional-studio": "Promotional Studio",
   "/admin/settings": "Settings",
 };
+
+function resolvePageTitle(pathname: string): string {
+  if (pageTitles[pathname]) {
+    return pageTitles[pathname];
+  }
+
+  if (pathname.endsWith("/preview")) {
+    return "Game Preview";
+  }
+
+  if (pathname.startsWith("/admin/games/")) {
+    return "Game Editor";
+  }
+
+  return "Admin Studio";
+}
 
 export default function AdminHeader({
   onMenuClick,
   isSidebarOpen,
 }: AdminHeaderProps) {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, signOut } = useAuth();
 
-  const pageTitle = pageTitles[location.pathname] ?? "Admin Studio";
+  const pageTitle = resolvePageTitle(location.pathname);
+
+  async function handleSignOut() {
+    await signOut();
+    navigate("/admin/login", { replace: true });
+  }
 
   return (
     <header className="admin-header">
@@ -50,8 +76,23 @@ export default function AdminHeader({
           <span>Game Player</span>
         </Link>
 
-        <div className="admin-avatar" aria-label="Local workspace">
-          S
+        <button
+          type="button"
+          className="admin-preview-link"
+          onClick={() => void handleSignOut()}
+          title={user?.email ? `Sign out (${user.email})` : "Sign out"}
+          aria-label="Sign out"
+        >
+          <LogOut size={16} />
+          <span>Sign Out</span>
+        </button>
+
+        <div
+          className="admin-avatar"
+          title={user?.email ?? "Admin"}
+          aria-label={user?.email ?? "Admin workspace"}
+        >
+          {user?.email?.charAt(0).toUpperCase() || "S"}
         </div>
       </div>
     </header>

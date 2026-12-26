@@ -1,5 +1,3 @@
-import { useEffect, useState } from "react";
-
 import { SlidersHorizontal, RotateCcw, Image } from "lucide-react";
 
 import type {
@@ -29,35 +27,20 @@ export default function MediaDisplaySettings({
   sceneId,
   media,
 }: MediaDisplaySettingsProps) {
-  const [settings, setSettings] = useState<Required<DisplaySettings>>({
-    ...DEFAULT_SETTINGS,
-    ...media?.display,
-  });
-
-  useEffect(() => {
-    setSettings({
-      ...DEFAULT_SETTINGS,
-      ...media?.display,
-    });
-  }, [
-    media?.url,
-    media?.display?.fit,
-    media?.display?.positionX,
-    media?.display?.positionY,
-    media?.display?.zoom,
-  ]);
-
   if (!media) {
     return null;
   }
+
+  const settings: Required<DisplaySettings> = {
+    ...DEFAULT_SETTINGS,
+    ...media.display,
+  };
 
   function updateSettings(changes: Partial<DisplaySettings>) {
     const nextSettings = {
       ...settings,
       ...changes,
     };
-
-    setSettings(nextSettings);
 
     updateSceneMediaDisplay(gameId, sceneId, nextSettings);
   }

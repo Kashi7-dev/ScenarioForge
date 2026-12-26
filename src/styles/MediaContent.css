@@ -537,3 +537,141 @@
         padding-bottom: 8px;
     }
 }
+/* =========================================
+   RESPONSIVE VIDEO PLAYER ENHANCEMENT
+   ========================================= */
+
+.media-player {
+    box-sizing: border-box;
+    contain: layout paint;
+}
+
+.media-player *,
+.media-player *::before,
+.media-player *::after {
+    box-sizing: border-box;
+}
+
+.media-player .media-element {
+    max-width: 100%;
+    max-height: 100%;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* =========================================
+   MOBILE VIDEO OPTIMIZATION
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    .media-player {
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+
+        border-radius: 0;
+
+        touch-action: manipulation;
+    }
+
+    .media-player .media-element {
+        object-position: center;
+    }
+
+    .media-player video {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .video-controls-layer {
+        transition:
+            opacity 0.2s ease,
+            visibility 0.2s ease;
+    }
+
+    .media-start-overlay {
+        padding:
+            max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    }
+}
+
+/* =========================================
+   MOBILE LANDSCAPE
+   ========================================= */
+
+@media (max-width: 900px) and (orientation: landscape) {
+
+    .media-player {
+        min-height: 0;
+    }
+
+    .media-player .media-element {
+        object-position: center;
+    }
+
+    .media-start-overlay {
+        gap: 6px;
+    }
+
+    .media-center-play {
+        width: 54px;
+        height: 54px;
+    }
+}
+
+/* =========================================
+   FULLSCREEN RESPONSIVE
+   ========================================= */
+
+.media-player.is-expanded {
+    box-sizing: border-box;
+
+    width: 100vw !important;
+    width: 100dvw !important;
+
+    height: 100vh !important;
+    height: 100dvh !important;
+
+    padding:
+        env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+.media-player.is-expanded .media-element {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* =========================================
+   TOUCH TARGET OPTIMIZATION
+   ========================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .media-center-play {
+        width: 68px;
+        height: 68px;
+    }
+
+    .media-retry-button {
+        min-width: 120px;
+        min-height: 48px;
+    }
+
+    .media-player button {
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .media-player *,
+    .media-player *::before,
+    .media-player *::after {
+        scroll-behavior: auto !important;
+    }
+}

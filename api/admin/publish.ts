@@ -22,10 +22,50 @@ function createSlug(title: string, gameId: string): string {
   return `${normalizedTitle || "scenario"}-${suffix}-${randomUUID().slice(0, 6)}`;
 }
 
-function validateSnapshot(snapshot: any): string | null {
-  if (!snapshot || typeof snapshot !== "object" || Array.isArray(snapshot)) {
+interface RawMediaDisplay {
+  fit?: unknown;
+  positionX?: unknown;
+  positionY?: unknown;
+  zoom?: unknown;
+}
+
+interface RawMedia {
+  url?: unknown;
+  mediaId?: unknown;
+  display?: RawMediaDisplay;
+}
+
+interface RawChoice {
+  nextSceneId?: unknown;
+}
+
+interface RawScene {
+  id?: unknown;
+  choices?: unknown;
+  media?: RawMedia;
+}
+
+interface RawEnding {
+  id?: unknown;
+  media?: RawMedia;
+}
+
+interface RawSnapshot {
+  id?: unknown;
+  title?: unknown;
+  displayMode?: unknown;
+  startSceneId?: unknown;
+  scenes?: unknown;
+  endings?: unknown;
+  stats?: unknown;
+}
+
+function validateSnapshot(value: unknown): string | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
     return "Invalid game snapshot.";
   }
+
+  const snapshot = value as RawSnapshot;
 
   if (
     typeof snapshot.id !== "string" ||
@@ -52,15 +92,18 @@ function validateSnapshot(snapshot: any): string | null {
     return "Game structure is invalid.";
   }
 
+  const scenes = snapshot.scenes as RawScene[];
+  const endings = snapshot.endings as RawEnding[];
+
   const sceneIds = new Set(
-    snapshot.scenes.map((scene: any) => scene?.id).filter(Boolean),
+    scenes.map((scene) => scene?.id).filter((id): id is string => typeof id === "string" && id.length > 0),
   );
 
-  if (!sceneIds.has(snapshot.startSceneId)) {
+  if (typeof snapshot.startSceneId !== "string" || !sceneIds.has(snapshot.startSceneId)) {
     return "Game start scene does not exist.";
   }
 
-  for (const scene of snapshot.scenes) {
+  for (const scene of scenes) {
     if (
       !scene ||
       typeof scene.id !== "string" ||
@@ -69,13 +112,16 @@ function validateSnapshot(snapshot: any): string | null {
       return "Invalid scene structure.";
     }
 
-    for (const choice of scene.choices) {
-      const destination = choice?.nextSceneId;
-      const endingExists = snapshot.endings.some(
-        (ending: any) => ending?.id === destination,
+    for (const rawChoice of scene.choices as RawChoice[]) {
+      const destination = rawChoice?.nextSceneId;
+      const endingExists = endings.some(
+        (ending) => ending?.id === destination,
       );
 
-      if (!sceneIds.has(destination) && !endingExists) {
+      if (
+        typeof destination !== "string" ||
+        (!sceneIds.has(destination) && !endingExists)
+      ) {
         return "A choice points to an unknown destination.";
       }
     }
@@ -88,9 +134,9 @@ function validateSnapshot(snapshot: any): string | null {
   }
 
   const mediaItems = [
-    ...snapshot.scenes.map((scene: any) => scene?.media),
-    ...snapshot.endings.map((ending: any) => ending?.media),
-  ].filter(Boolean);
+    ...scenes.map((scene) => scene?.media),
+    ...endings.map((ending) => ending?.media),
+  ].filter((item): item is RawMedia => Boolean(item));
 
   for (const media of mediaItems) {
     if (
@@ -116,7 +162,7 @@ function validateSnapshot(snapshot: any): string | null {
   }
   return null;
 }
-function validateMediaDisplay(media: any): string | null {
+function validateMediaDisplay(media: RawMedia): string | null {
   if (!media?.display) return null;
 
   const display = media.display;
@@ -131,7 +177,8 @@ function validateMediaDisplay(media: any): string | null {
 
   if (
     display.positionX !== undefined &&
-    (!Number.isFinite(display.positionX) ||
+    (typeof display.positionX !== "number" ||
+      !Number.isFinite(display.positionX) ||
       display.positionX < 0 ||
       display.positionX > 100)
   ) {
@@ -140,7 +187,8 @@ function validateMediaDisplay(media: any): string | null {
 
   if (
     display.positionY !== undefined &&
-    (!Number.isFinite(display.positionY) ||
+    (typeof display.positionY !== "number" ||
+      !Number.isFinite(display.positionY) ||
       display.positionY < 0 ||
       display.positionY > 100)
   ) {
@@ -149,7 +197,10 @@ function validateMediaDisplay(media: any): string | null {
 
   if (
     display.zoom !== undefined &&
-    (!Number.isFinite(display.zoom) || display.zoom < 1 || display.zoom > 2)
+    (typeof display.zoom !== "number" ||
+      !Number.isFinite(display.zoom) ||
+      display.zoom < 1 ||
+      display.zoom > 2)
   ) {
     return "Invalid media zoom value.";
   }
